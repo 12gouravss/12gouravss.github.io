@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gourav Sathegala Somanna – AI and data engineering</title>
+<meta name="description" content="AI engineer and MSc Applied Data Science and AI student in Heidelberg: LLM agents, RAG, computer vision and cloud data platforms, each project with measured results. Open to Werkstudent roles, internships and a master's thesis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F7F5;
+    --ink: #172A3A;
+    --muted: #56666F;
+    --rule: #D3D9D8;
+    --signal: #F2C230;
+    --link: #1F5F8B;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif; font-stretch: 100%;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 15px; }
+  .top nav a { color: var(--ink); text-decoration: none; margin-left: 22px; }
+  .top nav a:hover { text-decoration: underline; }
+  .mark { font-weight: 800; font-stretch: 125%; letter-spacing: -0.01em; }
+
+  /* hero */
+  .hero { padding: 72px 0 40px; border-bottom: 2px solid var(--ink); }
+  .hero h1 {
+    margin: 0; font-weight: 850; font-stretch: 125%; letter-spacing: -0.035em;
+    font-size: clamp(44px, 7.6vw, 104px); line-height: 0.92;
+  }
+  .hero h1 span { display: block; }
+  .lede { max-width: 640px; font-size: 21px; line-height: 1.5; margin: 34px 0 0; }
+  .looking {
+    display: inline-block; margin-top: 26px; padding: 10px 16px; font-size: 16px;
+    background: var(--signal); color: var(--ink); font-weight: 600;
+  }
+  .sub { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+  .hero .links { margin-top: 22px; font-size: 16px; }
+  .hero .links a { margin-right: 20px; }
+
+  /* evidence ledger */
+  .ledger { width: 100%; border-collapse: collapse; margin: 48px 0 0; font-size: 16px; }
+  .ledger caption { text-align: left; font-weight: 700; font-size: 15px; padding-bottom: 10px; color: var(--muted); }
+  .ledger td { border-top: 1px solid var(--rule); padding: 14px 16px 14px 0; vertical-align: baseline; }
+  .ledger tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .ledger .num { font-weight: 800; font-stretch: 112%; font-size: 30px; white-space: nowrap; width: 1%; padding-right: 28px; letter-spacing: -0.02em; }
+  .ledger .what { color: var(--ink); }
+  .ledger .src { color: var(--muted); text-align: right; white-space: nowrap; font-size: 14px; }
+
+  section { padding: 76px 0 8px; }
+  h2 { font-size: 34px; font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.1; }
+  .intro { color: var(--muted); max-width: 640px; margin: 0 0 30px; }
+
+  /* projects */
+  .project { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 34px 0; border-top: 1px solid var(--rule); }
+  .project:first-of-type { border-top: 2px solid var(--ink); }
+  .project h3 { font-size: 24px; line-height: 1.15; font-weight: 800; font-stretch: 112%; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack li { font-size: 13px; border: 1px solid var(--rule); padding: 2px 8px; background: #fff; }
+  .plinks { margin-top: 16px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+  .live { font-weight: 700; }
+  .body p { margin: 0 0 12px; max-width: 66ch; }
+  .body b { font-weight: 700; }
+  .result { border-left: 4px solid var(--signal); padding: 4px 0 4px 16px; margin: 16px 0 0; max-width: 66ch; }
+  .result p { margin: 0 0 6px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 2px solid var(--ink); }
+  .skill { padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .skill h3 { margin: 0 0 6px; font-size: 18px; font-weight: 750; }
+  .skill p { margin: 0; color: var(--ink); font-size: 16px; }
+  .skill .where { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+  /* principles */
+  .ways { border-top: 2px solid var(--ink); }
+  .way { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .way h3 { margin: 0; font-size: 18px; font-weight: 750; }
+  .way p { margin: 0; max-width: 66ch; }
+
+  .also { border-top: 2px solid var(--ink); }
+  .also li { padding: 12px 0; border-bottom: 1px solid var(--rule); list-style: none; }
+  .also ul { margin: 0; padding: 0; }
+  .also b { font-weight: 700; }
+
+  .edu { border-top: 2px solid var(--ink); }
+  .edu .row { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .edu .when { color: var(--muted); }
+
+  footer { margin-top: 90px; background: var(--ink); color: var(--paper); padding: 64px 0 56px; }
+  footer h2 { color: var(--paper); font-size: clamp(32px, 5vw, 56px); font-stretch: 125%; }
+  footer p { max-width: 620px; color: #C9D3D8; }
+  footer a { color: var(--paper); }
+  footer .contact { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px 30px; font-size: 18px; }
+  footer small { display: block; margin-top: 48px; color: #8FA0A9; font-size: 13px; }
+
+  @media (max-width: 820px) {
+    .project, .way, .edu .row { grid-template-columns: 1fr; gap: 12px; }
+    .skills { grid-template-columns: 1fr; }
+    .ledger .src { display: none; }
+    .ledger .num { font-size: 24px; }
+    .top nav { display: none; }
+    .lede { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="mark">GSS</span>
+    <nav aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1><span>Gourav</span><span>Sathegala</span><span>Somanna</span></h1>
+    <p class="lede">AI engineer working on LLM agents, retrieval-augmented generation and computer vision, on a solid base of cloud data engineering. I build end to end, from raw data to the app people use, and I measure whether it works.</p>
+    <p class="sub">MSc Applied Data Science and AI, SRH University Heidelberg, 3rd semester. German A2, English fluent.</p>
+    <p class="looking">Open to a Werkstudent role, an internship or a master's thesis in AI, data science or data engineering</p>
+    <p class="links">
+      <a href="https://github.com/12gouravss">GitHub</a>
+      <a href="https://www.linkedin.com/in/gourav-ss-067078202">LinkedIn</a>
+      <a href="https://huggingface.co/Gouravss">Hugging Face</a>
+      <a href="mailto:gouravgoutham23@gmail.com">Email</a>
+    </p>
+
+    <table class="ledger">
+      <caption>Results from my projects</caption>
+      <tr><td class="num">−85%</td><td class="what">fewer clicks per object when annotating images with my AI-assisted labelling tool, measured in a user study</td><td class="src">LabelLoop</td></tr>
+      <tr><td class="num">0.850</td><td class="what">land-cover mapping accuracy from satellite radar alone, on regions the model never saw</td><td class="src">LULC Sentinel-1</td></tr>
+      <tr><td class="num">90%</td><td class="what">of machine failures found in just 10% of cycles, by the early-warning rule on a GCP data platform</td><td class="src">Predictive maintenance</td></tr>
+      <tr><td class="num">−93%</td><td class="what">less data scanned per dashboard query after partitioning and clustering the BigQuery warehouse</td><td class="src">Predictive maintenance</td></tr>
+    </table>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected projects</h2>
+    <p class="intro">Each one is running or reproducible, with the code public. Two have a live demo you can open now.</p>
+
+    <article class="project">
+      <div>
+        <h3>Predictive maintenance data platform on Google Cloud</h3>
+        <p class="meta">Group project of four. My part: warehouse, security, data quality</p>
+        <ul class="stack"><li>BigQuery</li><li>PySpark</li><li>Dataproc</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>Streamlit</li></ul>
+        <div class="plinks">
+          <a class="live" href="https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/">Open the live dashboard</a>
+          <a href="https://github.com/12gouravss/gcp-predictive-maintenance-platform">Code and architecture</a>
+        </div>
+      </div>
+      <div class="body">
+        <p>A manufacturer's machine sensor data sat in flat files, so maintenance only reacted after a breakdown. We built a cloud platform that cleans the history with PySpark, streams new machine events through Pub/Sub and Cloud Run, and serves a live dashboard on a BigQuery warehouse.</p>
+        <p><b>My part:</b> I designed the star schema (one fact table, five dimensions) and the incremental MERGE load that lets batch and streaming write to the same table without overwriting each other. I set up least-privilege service accounts with OIDC, and wrote the data-integrity test that proved 0 of 130,000 original values changed during enrichment.</p>
+        <div class="result">
+          <p>A rule-based risk level flags 10% of cycles that contain 90% of failures: a short daily inspection list instead of checking every machine.</p>
+          <p>Partitioning cut a 7-day query from 282.71 KB to 19.04 KB scanned. Total cloud cost stayed under USD 5.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>LabelLoop: AI-assisted image annotation</h3>
+        <p class="meta">Personal project, built from scratch</p>
+        <ul class="stack"><li>PyTorch</li><li>SAM 2.1</li><li>SigLIP</li><li>OWLv2</li><li>FastAPI</li><li>React + TypeScript</li><li>PostgreSQL</li><li>Docker</li></ul>
+        <div class="plinks">
+          <a href="https://github.com/12gouravss/labelloop">Code, report and demo video</a>
+        </div>
+      </div>
+      <div class="body">
+        <p>Labelling images by hand is the slowest part of most computer-vision projects. LabelLoop lets users define their own labels, upload any image type (photos, 16-bit microscopy, satellite rasters, DICOM scans) and outline objects with pretrained models, then export to COCO or YOLO.</p>
+        <p>I wrote the canvas, API and model service myself, without forking an existing tool. SAM 2.1 draws outlines from a box or a few clicks, SigLIP suggests the label, and OWLv2 auto-annotates and flags objects the user missed.</p>
+        <div class="result">
+          <p>User study on 63 images: 85% fewer actions and 46% less time per object, with outlines as accurate as manual ones.</p>
+          <p>Against the classical GrabCut baseline, SAM 2.1 needs 3.0 instead of 6.7 actions per object (95% confidence interval for the difference: 2.9–4.3).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Land-cover mapping from Sentinel-1 radar</h3>
+        <p class="meta">Deep learning, remote sensing</p>
+        <ul class="stack"><li>PyTorch</li><li>U-Net</li><li>LSTM</li><li>Google Earth Engine</li><li>rasterio</li><li>Gradio</li></ul>
+        <div class="plinks">
+          <a href="https://github.com/12gouravss/lulc-sentinel1">Code and results</a>
+          <a href="https://huggingface.co/Gouravss/lulc-sentinel1">Model weights on Hugging Face</a>
+          <a href="https://huggingface.co/datasets/Gouravss/lulc-sentinel1-data">Dataset on Hugging Face</a>
+        </div>
+      </div>
+      <div class="body">
+        <p>Optical satellites cannot see through clouds or at night; radar can, but it has no colour, which makes land cover harder to tell apart. I trained a U-Net that maps seven land-cover classes from Sentinel-1 radar only, using 12 European regions and all 12 months of 2021, and built a prototype that produces monthly maps for any location.</p>
+        <div class="result">
+          <p>The full-year model reaches 0.850 overall accuracy on three held-out regions, up from 0.818 for a single month.</p>
+          <p>Temporal smoothing removes 87% of false "phantom" changes. For Mannheim, built-up area matches Google's independent Dynamic World map within 1.3 percentage points.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>BMW strategic intelligence agent</h3>
+        <p class="meta">RAG agent on open-source models</p>
+        <ul class="stack"><li>Qwen 2.5 14B</li><li>Ollama</li><li>bge-m3</li><li>LanceDB</li><li>BM25</li><li>Gradio</li><li>GitHub Actions</li></ul>
+        <div class="plinks">
+          <a class="live" href="https://gouravss-bmw-strategic-intelligence.hf.space/">Open the live demo</a>
+          <a href="https://github.com/12gouravss/bmw-strategic-intelligence">Code</a>
+        </div>
+      </div>
+      <div class="body">
+        <p>An agent that reads live news about the BMW Group and answers the question a strategy team asks: if you were the CEO today, what would you do next, and why? It runs on local open-source models, with no paid LLM API.</p>
+        <p>It collects articles from five sources, removes near-duplicates, and retrieves evidence with hybrid search (keyword plus vector, fused and reranked). The agent scores its own confidence, searches again when confidence is low, and critiques its own conclusions before presenting them.</p>
+        <div class="result">
+          <p>From 1,826 articles it produces a CEO briefing and three recommendations, each traceable to the articles behind it.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Responsible security testing agent</h3>
+        <p class="meta">Personal project, machine learning and security</p>
+        <ul class="stack"><li>scikit-learn</li><li>Flask</li><li>Streamlit</li><li>pytest</li><li>coverage</li></ul>
+        <div class="plinks">
+          <a href="https://github.com/12gouravss/responsible-offensive-testing-agent">Code and demo video</a>
+        </div>
+      </div>
+      <div class="body">
+        <p>An agent that tests a web application for SQL injection, cross-site scripting, command injection, SSRF and CSRF. It finds the endpoints itself, chooses the attacks that fit each input, retries when a payload is blocked, re-tests after a fix and writes a report. An authorization gate in the code limits it to its own local sandbox.</p>
+        <div class="result">
+          <p>The classifier separates attacks from normal user input with around 99% accuracy and explains which characters made a payload look malicious.</p>
+          <p>22 tests with 100% coverage of the core module, nine of them written to find failures rather than confirm success.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">What I work with</h2>
+    <p class="intro">Grouped by what I have used it for, not by how many tutorials I watched.</p>
+    <div class="skills">
+      <div class="skill"><h3>Data engineering</h3><p>SQL, PySpark, BigQuery, star schemas, incremental MERGE loads, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Predictive maintenance platform, course pipelines</p></div>
+      <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts</p><p class="where">Predictive maintenance platform</p></div>
+      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, model evaluation with held-out data and confidence intervals</p><p class="where">LabelLoop, LULC Sentinel-1, security agent</p></div>
+      <div class="skill"><h3>LLMs, RAG and agents</h3><p>Agentic workflows with planning and self-critique, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking</p><p class="where">BMW strategic intelligence agent</p></div>
+      <div class="skill"><h3>Apps and APIs</h3><p>FastAPI, Flask, React with TypeScript, Streamlit, Gradio, PostgreSQL</p><p class="where">LabelLoop, dashboards, demos</p></div>
+      <div class="skill"><h3>Shipping and testing</h3><p>Docker and Docker Compose, Git and GitHub Actions, pytest and coverage, Hugging Face, Streamlit Cloud</p><p class="where">All projects</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ways-h">
+    <h2 id="ways-h">How I work</h2>
+    <p class="intro">Three habits you can check in the code.</p>
+    <div class="ways">
+      <div class="way"><h3>I measure instead of claiming</h3><p>LabelLoop was tested in a user study with confidence intervals; the radar model is scored on regions it never trained on; the warehouse saving was measured in bytes scanned.</p></div>
+      <div class="way"><h3>I write down why</h3><p>My projects keep decision logs with the choice, the rejected alternative and the evidence, so a teammate can follow the reasoning months later.</p></div>
+      <div class="way"><h3>I look for where things break</h3><p>I report failure cases and weak domains alongside the results, and write tests that try to break the code, not only confirm it works.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h">Also built</h2>
+    <div class="also">
+      <ul>
+        <li><b>Data quality and FAIR assessment pipeline:</b> multi-stage Tableau Prep pipeline over four business datasets, with Python audit scripts, noise injection and re-auditing.</li>
+        <li><b>Predictive maintenance in Databricks:</b> cleaning, PySpark analysis and an interactive dashboard on the same AI4I 2020 dataset.</li>
+        <li><b>Uber fare prediction:</b> PyTorch regression trained on multiple GPUs. <a href="https://github.com/12gouravss/uberfares_prediction">Code</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <div class="edu">
+      <div class="row"><div><b>MSc Applied Data Science and AI</b><br><span class="when">2025 – 2027, now in 3rd semester</span></div><div>SRH University Heidelberg</div></div>
+      <div class="row"><div><b>B.E. Computer Science and Engineering</b><br><span class="when">2020 – 2024</span></div><div>Vidyavardhaka College of Engineering, India</div></div>
+      <div class="row"><div><b>Languages</b></div><div>English fluent, German A2 and learning</div></div>
+    </div>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I am based in Mannheim and open to working student roles in the Rhine-Neckar region, Frankfurt and Stuttgart, to internships anywhere in Germany, and to a master's thesis in applied AI.</p>
+    <div class="contact">
+      <a href="mailto:gouravgoutham23@gmail.com">gouravgoutham23@gmail.com</a>
+      <a href="https://www.linkedin.com/in/gourav-ss-067078202">LinkedIn</a>
+      <a href="https://github.com/12gouravss">GitHub</a>
+      <a href="https://huggingface.co/Gouravss">Hugging Face</a>
+    </div>
+    <small>Gourav Sathegala Somanna, 2026</small>
+  </div>
+</footer>
+
+</body>
+</html>
