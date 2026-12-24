@@ -66,18 +66,33 @@
   .intro { color: var(--muted); max-width: 640px; margin: 0 0 30px; }
 
   /* projects */
-  .project { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 34px 0; border-top: 1px solid var(--rule); }
-  .project:first-of-type { border-top: 2px solid var(--ink); }
-  .project h3 { font-size: 24px; line-height: 1.15; font-weight: 800; font-stretch: 112%; margin: 0 0 10px; letter-spacing: -0.01em; }
   .meta { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
   .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .stack li { font-size: 13px; border: 1px solid var(--rule); padding: 2px 8px; background: #fff; }
-  .plinks { margin-top: 16px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
-  .live { font-weight: 700; }
   .body p { margin: 0 0 12px; max-width: 66ch; }
   .body b { font-weight: 700; }
   .result { border-left: 4px solid var(--signal); padding: 4px 0 4px 16px; margin: 16px 0 0; max-width: 66ch; }
   .result p { margin: 0 0 6px; }
+
+
+  /* projects v2 */
+  .project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 44px 0; border-top: 1px solid var(--rule); align-items: start; }
+  .project:first-of-type { border-top: 2px solid var(--ink); }
+  .project h3 { font-size: 28px; line-height: 1.1; font-weight: 800; font-stretch: 112%; margin: 0 0 8px; letter-spacing: -0.015em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 20px; }
+  .btn { display: inline-block; padding: 9px 16px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn.primary:hover { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+  .btn.primary::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3BB273; margin-right: 8px; vertical-align: 1px; }
+  .highlights { margin: 18px 0 0; padding: 0; list-style: none; }
+  .highlights li { padding: 7px 0 7px 22px; position: relative; border-top: 1px solid var(--rule); font-size: 16px; }
+  .highlights li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 9px; height: 9px; background: var(--signal); }
+  .media { margin: 0; position: sticky; top: 24px; }
+  .media video, .media img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: #fff; }
+  .media figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .stack { margin-top: 18px; }
+  @media (max-width: 900px) { .project { grid-template-columns: 1fr; gap: 20px; } .media { position: static; order: -1; } }
 
   /* skills */
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; border-top: 2px solid var(--ink); }
@@ -109,7 +124,7 @@
   footer small { display: block; margin-top: 48px; color: #8FA0A9; font-size: 13px; }
 
   @media (max-width: 820px) {
-    .project, .way, .edu .row { grid-template-columns: 1fr; gap: 12px; }
+    .way, .edu .row { grid-template-columns: 1fr; gap: 12px; }
     .skills { grid-template-columns: 1fr; }
     .ledger .src { display: none; }
     .ledger .num { font-size: 24px; }
@@ -154,102 +169,141 @@
 
   <section id="work" aria-labelledby="work-h">
     <h2 id="work-h">Selected projects</h2>
-    <p class="intro">Each one is running or reproducible, with the code public. Two have a live demo you can open now.</p>
+    <p class="intro">Five end-to-end projects, each with public code and measured results. Two run live, the others have a demo, a report or published models.</p>
 
     <article class="project">
-      <div>
-        <h3>Predictive maintenance data platform on Google Cloud</h3>
-        <p class="meta">Group project of four. My part: warehouse, security, data quality</p>
-        <ul class="stack"><li>BigQuery</li><li>PySpark</li><li>Dataproc</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>Streamlit</li></ul>
-        <div class="plinks">
-          <a class="live" href="https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/">Open the live dashboard</a>
-          <a href="https://github.com/12gouravss/gcp-predictive-maintenance-platform">Code and architecture</a>
-        </div>
-      </div>
       <div class="body">
-        <p>A manufacturer's machine sensor data sat in flat files, so maintenance only reacted after a breakdown. We built a cloud platform that cleans the history with PySpark, streams new machine events through Pub/Sub and Cloud Run, and serves a live dashboard on a BigQuery warehouse.</p>
-        <p><b>My part:</b> I designed the star schema (one fact table, five dimensions) and the incremental MERGE load that lets batch and streaming write to the same table without overwriting each other. I set up least-privilege service accounts with OIDC, and wrote the data-integrity test that proved 0 of 130,000 original values changed during enrichment.</p>
+        <h3>Predictive maintenance data platform on Google Cloud</h3>
+        <p class="meta">Group project of four. My part: data warehouse, security and data quality.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/">Live dashboard</a>
+          <a class="btn" href="https://github.com/12gouravss/gcp-predictive-maintenance-platform">Source code</a>
+        </div>
+        <p>A manufacturer's machine sensor data sat in flat files, so maintenance only reacted after a breakdown. We built a serverless platform on Google Cloud: PySpark cleans the history, new machine events stream through Pub/Sub into Cloud Run, and a live dashboard reads a BigQuery warehouse.</p>
+        <p><b>My part:</b> the star schema, the incremental MERGE load that lets batch and streaming share one table, least-privilege service accounts with OIDC, and the data-integrity test.</p>
         <div class="result">
           <p>A rule-based risk level flags 10% of cycles that contain 90% of failures: a short daily inspection list instead of checking every machine.</p>
-          <p>Partitioning cut a 7-day query from 282.71 KB to 19.04 KB scanned. Total cloud cost stayed under USD 5.</p>
+          <p>Partitioning and clustering cut a 7-day query from 282.71 KB to 19.04 KB scanned (−93%). Total cloud cost: under USD 5.</p>
         </div>
+        <ul class="highlights">
+          <li>Batch and real-time data in one fact table, without either overwriting the other</li>
+          <li>Failed events retried five times, then parked in a dead-letter queue, so bad data never reaches the warehouse</li>
+          <li>Integrity test: 0 of 130,000 original values changed during enrichment</li>
+          <li>Dashboard with five pages: KPIs, free exploration, drill-down, comparison and a live feed</li>
+        </ul>
+        <ul class="stack"><li>BigQuery</li><li>SQL</li><li>PySpark</li><li>Dataproc Serverless</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>IAM / OIDC</li><li>Streamlit</li><li>DuckDB</li></ul>
       </div>
+      <figure class="media">
+        <img src="media/gcp.jpg" alt="Overview page of the live dashboard" loading="lazy">
+        <figcaption>Overview page of the live dashboard</figcaption>
+      </figure>
     </article>
 
     <article class="project">
-      <div>
-        <h3>LabelLoop: AI-assisted image annotation</h3>
-        <p class="meta">Personal project, built from scratch</p>
-        <ul class="stack"><li>PyTorch</li><li>SAM 2.1</li><li>SigLIP</li><li>OWLv2</li><li>FastAPI</li><li>React + TypeScript</li><li>PostgreSQL</li><li>Docker</li></ul>
-        <div class="plinks">
-          <a href="https://github.com/12gouravss/labelloop">Code, report and demo video</a>
-        </div>
-      </div>
       <div class="body">
-        <p>Labelling images by hand is the slowest part of most computer-vision projects. LabelLoop lets users define their own labels, upload any image type (photos, 16-bit microscopy, satellite rasters, DICOM scans) and outline objects with pretrained models, then export to COCO or YOLO.</p>
-        <p>I wrote the canvas, API and model service myself, without forking an existing tool. SAM 2.1 draws outlines from a box or a few clicks, SigLIP suggests the label, and OWLv2 auto-annotates and flags objects the user missed.</p>
+        <h3>LabelLoop: AI-assisted image annotation</h3>
+        <p class="meta">Personal project, built from scratch.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/12gouravss/labelloop">Source code</a>
+          <a class="btn" href="https://github.com/12gouravss/labelloop/tree/main/report">Project report</a>
+        </div>
+        <p>Labelling images by hand is the slowest part of most computer-vision projects. LabelLoop lets users define their own labels, upload any image type and outline objects with three foundation models, then export a ready-to-train dataset in COCO or YOLO format.</p>
+        <p>I wrote the canvas, the API and the model service myself, without forking an existing annotation tool.</p>
         <div class="result">
           <p>User study on 63 images: 85% fewer actions and 46% less time per object, with outlines as accurate as manual ones.</p>
-          <p>Against the classical GrabCut baseline, SAM 2.1 needs 3.0 instead of 6.7 actions per object (95% confidence interval for the difference: 2.9–4.3).</p>
+          <p>SAM 2.1 needs 3.0 instead of 6.7 actions per object compared with the GrabCut baseline (95% CI of the difference: 2.9–4.3).</p>
         </div>
+        <ul class="highlights">
+          <li>Three models working together: SAM 2.1 outlines, SigLIP suggests labels, OWLv2 auto-annotates and finds missed objects</li>
+          <li>Works on any image domain: photos, 16-bit microscopy, multi-band satellite rasters and DICOM medical scans</li>
+          <li>Measures its own benefit from app telemetry, per project</li>
+          <li>Starts with one command: docker compose up</li>
+        </ul>
+        <ul class="stack"><li>PyTorch</li><li>Transformers</li><li>SAM 2.1</li><li>SigLIP</li><li>OWLv2</li><li>FastAPI</li><li>React + TypeScript</li><li>PostgreSQL</li><li>Docker Compose</li></ul>
       </div>
+      <figure class="media">
+        <video src="media/labelloop.mp4" poster="media/labelloop.jpg" autoplay muted loop playsinline preload="none" aria-label="Outlining and labelling objects with AI assistance"></video>
+        <figcaption>Outlining and labelling objects with AI assistance</figcaption>
+      </figure>
     </article>
 
     <article class="project">
-      <div>
+      <div class="body">
         <h3>Land-cover mapping from Sentinel-1 radar</h3>
-        <p class="meta">Deep learning, remote sensing</p>
-        <ul class="stack"><li>PyTorch</li><li>U-Net</li><li>LSTM</li><li>Google Earth Engine</li><li>rasterio</li><li>Gradio</li></ul>
-        <div class="plinks">
-          <a href="https://github.com/12gouravss/lulc-sentinel1">Code and results</a>
-          <a href="https://huggingface.co/Gouravss/lulc-sentinel1">Model weights on Hugging Face</a>
-          <a href="https://huggingface.co/datasets/Gouravss/lulc-sentinel1-data">Dataset on Hugging Face</a>
+        <p class="meta">Deep learning and remote sensing.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/12gouravss/lulc-sentinel1">Source code</a>
+          <a class="btn" href="https://huggingface.co/Gouravss/lulc-sentinel1">Model on Hugging Face</a>
+          <a class="btn" href="https://huggingface.co/datasets/Gouravss/lulc-sentinel1-data">Dataset on Hugging Face</a>
         </div>
-      </div>
-      <div class="body">
-        <p>Optical satellites cannot see through clouds or at night; radar can, but it has no colour, which makes land cover harder to tell apart. I trained a U-Net that maps seven land-cover classes from Sentinel-1 radar only, using 12 European regions and all 12 months of 2021, and built a prototype that produces monthly maps for any location.</p>
+        <p>Optical satellites cannot see through clouds or at night. Radar can, but it has no colour, which makes land cover harder to tell apart. I trained a U-Net that maps seven land-cover classes from Sentinel-1 radar alone and built a prototype that produces twelve monthly maps for any location.</p>
         <div class="result">
-          <p>The full-year model reaches 0.850 overall accuracy on three held-out regions, up from 0.818 for a single month.</p>
-          <p>Temporal smoothing removes 87% of false "phantom" changes. For Mannheim, built-up area matches Google's independent Dynamic World map within 1.3 percentage points.</p>
+          <p>0.850 overall accuracy on three held-out European regions, up from 0.818 for a single-month model.</p>
+          <p>For Mannheim, built-up area matches Google's independent Dynamic World map within 1.3 percentage points.</p>
         </div>
+        <ul class="highlights">
+          <li>Full data pipeline from Google Earth Engine: 12 regions, all 12 months of 2021</li>
+          <li>LSTM temporal model removes 87% of false "phantom" land-cover changes</li>
+          <li>Change analysis, forecasting and a hotspot finder on top of the maps</li>
+          <li>Trained model weights and dataset published openly on Hugging Face</li>
+        </ul>
+        <ul class="stack"><li>PyTorch</li><li>U-Net</li><li>LSTM</li><li>Google Earth Engine</li><li>rasterio</li><li>OpenCV</li><li>Gradio</li><li>Hugging Face Hub</li></ul>
       </div>
+      <figure class="media">
+        <img src="media/lulc.jpg" alt="Twelve monthly land-cover maps of Mannheim, from radar only" loading="lazy">
+        <figcaption>Twelve monthly land-cover maps of Mannheim, from radar only</figcaption>
+      </figure>
     </article>
 
     <article class="project">
-      <div>
-        <h3>BMW strategic intelligence agent</h3>
-        <p class="meta">RAG agent on open-source models</p>
-        <ul class="stack"><li>Qwen 2.5 14B</li><li>Ollama</li><li>bge-m3</li><li>LanceDB</li><li>BM25</li><li>Gradio</li><li>GitHub Actions</li></ul>
-        <div class="plinks">
-          <a class="live" href="https://gouravss-bmw-strategic-intelligence.hf.space/">Open the live demo</a>
-          <a href="https://github.com/12gouravss/bmw-strategic-intelligence">Code</a>
-        </div>
-      </div>
       <div class="body">
-        <p>An agent that reads live news about the BMW Group and answers the question a strategy team asks: if you were the CEO today, what would you do next, and why? It runs on local open-source models, with no paid LLM API.</p>
-        <p>It collects articles from five sources, removes near-duplicates, and retrieves evidence with hybrid search (keyword plus vector, fused and reranked). The agent scores its own confidence, searches again when confidence is low, and critiques its own conclusions before presenting them.</p>
+        <h3>BMW strategic intelligence agent</h3>
+        <p class="meta">Agentic RAG system on open-source models.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://gouravss-bmw-strategic-intelligence.hf.space/">Live demo</a>
+          <a class="btn" href="https://github.com/12gouravss/bmw-strategic-intelligence">Source code</a>
+        </div>
+        <p>An AI agent that reads live news about the BMW Group and answers the question a strategy team asks: if you were the CEO today, what would you do next, and why? Everything runs on local open-source models, with no paid LLM API.</p>
         <div class="result">
           <p>From 1,826 articles it produces a CEO briefing and three recommendations, each traceable to the articles behind it.</p>
         </div>
+        <ul class="highlights">
+          <li>Hybrid retrieval: BM25 keyword search and vector search, fused and reranked with a cross-encoder</li>
+          <li>Self-correcting agent loop: scores its confidence, searches again when unsure and critiques its own conclusions</li>
+          <li>News from five sources, deduplicated down to about 2,000 unique chunks</li>
+          <li>Tested in CI with GitHub Actions and packaged with Docker</li>
+        </ul>
+        <ul class="stack"><li>Qwen 2.5 14B</li><li>Ollama</li><li>bge-m3</li><li>bge-reranker</li><li>LanceDB</li><li>BM25</li><li>Gradio</li><li>Plotly</li><li>Docker</li><li>GitHub Actions</li></ul>
       </div>
+      <figure class="media">
+        <video src="media/bmw.mp4" poster="media/bmw.jpg" autoplay muted loop playsinline preload="none" aria-label="The dashboard answering a strategy question with sources"></video>
+        <figcaption>The dashboard answering a strategy question with sources</figcaption>
+      </figure>
     </article>
 
     <article class="project">
-      <div>
-        <h3>Responsible security testing agent</h3>
-        <p class="meta">Personal project, machine learning and security</p>
-        <ul class="stack"><li>scikit-learn</li><li>Flask</li><li>Streamlit</li><li>pytest</li><li>coverage</li></ul>
-        <div class="plinks">
-          <a href="https://github.com/12gouravss/responsible-offensive-testing-agent">Code and demo video</a>
-        </div>
-      </div>
       <div class="body">
-        <p>An agent that tests a web application for SQL injection, cross-site scripting, command injection, SSRF and CSRF. It finds the endpoints itself, chooses the attacks that fit each input, retries when a payload is blocked, re-tests after a fix and writes a report. An authorization gate in the code limits it to its own local sandbox.</p>
-        <div class="result">
-          <p>The classifier separates attacks from normal user input with around 99% accuracy and explains which characters made a payload look malicious.</p>
-          <p>22 tests with 100% coverage of the core module, nine of them written to find failures rather than confirm success.</p>
+        <h3>Responsible security testing agent</h3>
+        <p class="meta">Machine learning for security, personal project.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/12gouravss/responsible-offensive-testing-agent">Source code</a>
         </div>
+        <p>An autonomous agent that tests a web application for SQL injection, cross-site scripting, command injection, SSRF and CSRF. It discovers endpoints, picks the attacks that fit each input, retries when blocked, re-tests after a fix and writes a report. An authorization gate in the code limits it to its own sandbox.</p>
+        <div class="result">
+          <p>Separates attacks from normal user input with about 99% accuracy and explains which characters made a payload look malicious.</p>
+          <p>22 tests with 100% coverage of the core module, nine written specifically to find failures.</p>
+        </div>
+        <ul class="highlights">
+          <li>Explainable AI: every decision traced to the character patterns behind it</li>
+          <li>Leave-one-attack-out test shows the model flags unseen attack types for human review</li>
+          <li>Responsible AI built in: sandbox-only gate, audit log and a fairness check across attack types</li>
+        </ul>
+        <ul class="stack"><li>scikit-learn</li><li>TF-IDF</li><li>Flask</li><li>Streamlit</li><li>pytest</li><li>coverage</li></ul>
       </div>
+      <figure class="media">
+        <img src="media/security.jpg" alt="Scan results with explanations and suggested fixes" loading="lazy">
+        <figcaption>Scan results with explanations and suggested fixes</figcaption>
+      </figure>
     </article>
   </section>
 
@@ -311,5 +365,10 @@
   </div>
 </footer>
 
+<script>
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+  }
+</script>
 </body>
 </html>
