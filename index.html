@@ -174,13 +174,13 @@
     <article class="project">
       <div class="body">
         <h3>Predictive maintenance data platform on Google Cloud</h3>
-        <p class="meta">Group project of four. My part: data warehouse, security and data quality.</p>
+        <p class="meta">Cloud data engineering, batch and streaming.</p>
         <div class="actions">
           <a class="btn primary" href="https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/">Live dashboard</a>
           <a class="btn" href="https://github.com/12gouravss/gcp-predictive-maintenance-platform">Source code</a>
         </div>
         <p>A manufacturer's machine sensor data sat in flat files, so maintenance only reacted after a breakdown. We built a serverless platform on Google Cloud: PySpark cleans the history, new machine events stream through Pub/Sub into Cloud Run, and a live dashboard reads a BigQuery warehouse.</p>
-        <p><b>My part:</b> the star schema, the incremental MERGE load that lets batch and streaming share one table, least-privilege service accounts with OIDC, and the data-integrity test.</p>
+        <p>The warehouse is a BigQuery star schema with an incremental MERGE load, so batch and streaming share one table. Access runs through least-privilege service accounts with OIDC, and a data-integrity test guards the enrichment step.</p>
         <div class="result">
           <p>A rule-based risk level flags 10% of cycles that contain 90% of failures: a short daily inspection list instead of checking every machine.</p>
           <p>Partitioning and clustering cut a 7-day query from 282.71 KB to 19.04 KB scanned (−93%). Total cloud cost: under USD 5.</p>
