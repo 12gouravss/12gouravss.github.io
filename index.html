@@ -182,6 +182,34 @@
 
     <article class="project">
       <div class="body">
+        <h3>VierAugen: safe approvals for AI agents</h3>
+        <p class="meta">AI agents and human oversight, personal project in progress.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://vieraugen-a8cbeddk3ovbhqurz7t9aq.streamlit.app/">Live demo</a>
+          <a class="btn" href="https://github.com/12gouravss/vieraugen">Source code</a>
+        </div>
+        <p>AI agents now pay invoices, refund customers and grant system access, and a person is supposed to approve each step. After hundreds of approvals, people stop looking. VierAugen checks the action and also whether the reviewer is still paying attention.</p>
+        <p>If the action is risky and the reviewer seems tired, a second person must approve. A new kind of automation is added with a short text file, without new code.</p>
+        <div class="result">
+          <p>Tested with n8n: a rejected payment stopped, and an approved one continued only after the second person.</p>
+          <p>EEG tiredness model, tested on people it had never seen: 76% balanced accuracy, against 74% for a simple clock. It is still below my 80% target.</p>
+        </div>
+        <ul class="highlights">
+          <li>A language-model agent reads free text and searches company rules. It can raise the risk of an action but never lower it</li>
+          <li>Automations and reviewers use separate keys, so an agent cannot approve itself</li>
+          <li>REST API with signed callbacks and retries, an n8n workflow and an MCP server</li>
+          <li>65 automated tests, including hidden instructions, repeated requests and forged callback addresses</li>
+        </ul>
+        <ul class="stack"><li>LangGraph</li><li>LLM tool calling</li><li>RAG</li><li>MCP</li><li>n8n</li><li>FastAPI</li><li>scikit-learn</li><li>PyTorch</li><li>EEG / MNE</li><li>SQLite</li><li>Streamlit</li><li>pytest</li></ul>
+      </div>
+      <figure class="media">
+        <img src="media/vieraugen.jpg" alt="Review desk showing a changed bank account and a tired reviewer" loading="lazy">
+        <figcaption>A changed bank account and a tired reviewer: a second person must approve</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div class="body">
         <h3>Predictive maintenance data platform on Google Cloud</h3>
         <p class="meta">Cloud data engineering, batch and streaming.</p>
         <div class="actions">
