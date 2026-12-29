@@ -171,6 +171,7 @@
       <caption>Results from my projects</caption>
       <tr><td class="num">−85%</td><td class="what">fewer clicks per object when annotating images with my AI-assisted labelling tool, in my own timed study on 63 images</td><td class="src">LabelLoop</td></tr>
       <tr><td class="num">0.850</td><td class="what">land-cover mapping accuracy from satellite radar alone, on regions the model never saw</td><td class="src">LULC Sentinel-1</td></tr>
+      <tr><td class="num">7.3</td><td class="what">extra visits per 100 emails when my uplift model chose the customers, compared with 4.5 when choosing by risk</td><td class="src">Retention planner</td></tr>
       <tr><td class="num">90%</td><td class="what">of machine failures found in just 10% of cycles, by the early-warning rule on a GCP data platform</td><td class="src">Predictive maintenance</td></tr>
       <tr><td class="num">0</td><td class="what">of 130,000 original values changed while loading the BigQuery warehouse, checked with my integrity test</td><td class="src">Predictive maintenance</td></tr>
     </table>
@@ -178,7 +179,7 @@
 
   <section id="work" aria-labelledby="work-h">
     <h2 id="work-h">Selected projects</h2>
-    <p class="intro">Five end-to-end projects, each with public code and measured results. Two run live, the others have a demo, a report or published models.</p>
+    <p class="intro">Seven end-to-end projects, each with public code and measured results. Four run live, the others have a demo, a report or published models.</p>
 
     <article class="project">
       <div class="body">
@@ -208,6 +209,36 @@
       <figure class="media">
         <img src="media/vieraugen.jpg" alt="Review desk showing a changed bank account and a tired reviewer" loading="lazy">
         <figcaption>A changed bank account and a tired reviewer: a second person must approve</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div class="body">
+        <h3>Retention planner: who is worth an offer?</h3>
+        <p class="meta">Machine learning and experiments, personal project.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://gourav-retention-planner.streamlit.app/">Live demo</a>
+          <a class="btn" href="https://github.com/12gouravss/retention-planner">Source code</a>
+        </div>
+        <p>During my internship I predicted customer churn on confidential company data. This project takes the same problem further on public data. A list of customers who may leave is not enough: a company also needs to know who is worth an offer and whose decision an offer can really change.</p>
+        <p>The planner turns the risk into expected profit within a budget. A language model drafts the offer, fixed rules check it, and a person approves it in VierAugen before anything is sent.</p>
+        <p>The churn data is a public IBM sample about a fictional company. The email test is a published campaign from another company.</p>
+        <div class="result">
+          <p>In a real email test with 42,693 customers, my uplift model brought 7.3 extra visits per 100 emails. Choosing the customers least likely to come back brought 4.5 (95% interval of the difference: 1.5 to 4.1).</p>
+          <p>Checking a test 42 times gave 32% false alarms in 2,000 simulated tests without any effect. The safe method I built in stays at 2%.</p>
+          <p>Picking a personal email for each customer did not beat one good email for everybody, so I left that model out.</p>
+        </div>
+        <ul class="highlights">
+          <li>LightGBM was not clearly better than logistic regression, so the simpler model stays in use</li>
+          <li>A worse model can't go live, and one command brings back an older version</li>
+          <li>Live monitoring of requests, errors and changes in the customer data</li>
+          <li>51 automated tests and a Docker check on every upload</li>
+        </ul>
+        <ul class="stack"><li>scikit-learn</li><li>LightGBM</li><li>Optuna</li><li>SHAP</li><li>Uplift modelling</li><li>A/B testing</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+      </div>
+      <figure class="media">
+        <img src="media/retention.jpg" alt="Offer list with risk, expected profit and reasons for each customer" loading="lazy">
+        <figcaption>Offers that pay off within a budget, with the reasons for each customer</figcaption>
       </figure>
     </article>
 
@@ -353,7 +384,7 @@
     <div class="skills">
       <div class="skill"><h3>Data engineering</h3><p>SQL, PySpark, BigQuery, star schemas, incremental MERGE loads, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Predictive maintenance platform, course pipelines</p></div>
       <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts</p><p class="where">Predictive maintenance platform</p></div>
-      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, model evaluation with held-out data and confidence intervals</p><p class="where">LabelLoop, LULC Sentinel-1, security agent</p></div>
+      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, uplift modelling, A/B testing, model evaluation with held-out data and confidence intervals</p><p class="where">Retention planner, LabelLoop, LULC Sentinel-1, security agent</p></div>
       <div class="skill"><h3>LLMs, RAG and agents</h3><p>Agentic workflows with planning and self-critique, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking</p><p class="where">BMW strategic intelligence agent</p></div>
       <div class="skill"><h3>Apps and APIs</h3><p>FastAPI, Flask, React with TypeScript, Streamlit, Gradio, PostgreSQL</p><p class="where">LabelLoop, dashboards, demos</p></div>
       <div class="skill"><h3>Shipping and testing</h3><p>Docker and Docker Compose, Git and GitHub Actions, pytest and coverage, Hugging Face, Streamlit Cloud</p><p class="where">All projects</p></div>
