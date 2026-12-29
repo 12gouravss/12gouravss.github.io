@@ -158,7 +158,7 @@
   <div class="hero">
     <h1><span>Gourav</span><span>Sathegala</span><span>Somanna</span></h1>
     <p class="lede">AI engineer working on LLM agents, machine learning and computer vision, on a solid base of cloud data engineering. I build end to end, from raw data to the app people use, and I measure whether it works.</p>
-    <p class="sub">MSc Applied Data Science and AI, SRH University Heidelberg, 3rd semester. German A2, English fluent.</p>
+    <p class="sub">MSc Applied Data Science and AI, SRH University Heidelberg, 3rd semester. English fluent, German A2 and learning.</p>
     <p class="looking">Open to an internship, ideally with a master's thesis in the company, or a Werkstudent role in AI, data science or data engineering. I can start now.</p>
     <p class="links">
       <a href="https://github.com/12gouravss">GitHub</a>
@@ -172,7 +172,7 @@
       <tr><td class="num">−85%</td><td class="what">fewer clicks per object when annotating images with my AI-assisted labelling tool, in my own timed study on 63 images</td><td class="src">LabelLoop</td></tr>
       <tr><td class="num">0.850</td><td class="what">land-cover mapping accuracy from satellite radar alone, on regions the model never saw</td><td class="src">LULC Sentinel-1</td></tr>
       <tr><td class="num">7.3</td><td class="what">extra visits per 100 emails when my uplift model chose the customers, compared with 4.5 when choosing by risk</td><td class="src">Retention planner</td></tr>
-      <tr><td class="num">91%</td><td class="what">of the possible saving on electricity with a simple calendar timer, compared with 12% for running at night</td><td class="src">Power ledger</td></tr>
+      <tr><td class="num">96%</td><td class="what">of the possible saving on electricity with my price forecast on 728 unseen days, compared with 91% for a simple calendar timer</td><td class="src">Power ledger</td></tr>
       <tr><td class="num">90%</td><td class="what">of machine failures found in just 10% of cycles, by the early-warning rule on a GCP data platform</td><td class="src">Predictive maintenance</td></tr>
       <tr><td class="num">0</td><td class="what">of 130,000 original values changed while loading the BigQuery warehouse, checked with my integrity test</td><td class="src">Predictive maintenance</td></tr>
     </table>
@@ -200,10 +200,10 @@
           <p>EEG tiredness model: my first version reached 76% with only four people, too few to trust. I tested again with 15 people and compared LightGBM and PyTorch models. The best reached 79% balanced accuracy on people it had never seen (95% interval 74–85%, guessing is 50%).</p>
         </div>
         <ul class="highlights">
-          <li>A language-model agent reads free text and searches company rules. It can never lower the risk found by the fixed checks</li>
+          <li>A language-model agent reads free text, searches company rules and compares the text with each rule. It can never lower the risk found by the fixed checks</li>
           <li>Automations and reviewers use separate keys, so an agent cannot approve itself</li>
           <li>Connects through a REST API with signed callbacks, a Python client, an n8n workflow and an MCP server</li>
-          <li>105 automated tests, including hidden instructions, repeated requests and forged callback addresses</li>
+          <li>114 automated tests, including hidden instructions, repeated requests and forged callback addresses</li>
         </ul>
         <ul class="stack"><li>LangGraph</li><li>LLM tool calling</li><li>RAG</li><li>MCP</li><li>n8n</li><li>FastAPI</li><li>scikit-learn</li><li>PyTorch</li><li>EEG / MNE</li><li>SQLite</li><li>ZUGFeRD / XRechnung</li><li>Streamlit</li><li>pytest</li></ul>
       </div>
@@ -228,14 +228,15 @@
           <p>In a real email test with 42,693 customers, my uplift model brought 7.3 extra visits per 100 emails. Choosing the customers least likely to come back brought 4.5 (95% interval of the difference: 1.5 to 4.1).</p>
           <p>Checking a test 42 times gave 32% false alarms in 2,000 simulated tests without any effect. The safe method I built in stays at 2%.</p>
           <p>Picking a personal email for each customer did not beat one good email for everybody, so I left that model out.</p>
+          <p>Clustering found three customer groups that come out almost the same on new samples. 44% of the new customers without a long contract left, and only 9% to 12% of the other two groups. For choosing whom to contact, the churn model is still better, so the groups only help to understand the customers.</p>
         </div>
         <ul class="highlights">
           <li>LightGBM was not clearly better than logistic regression, so the simpler model stays in use</li>
           <li>A worse model can't go live, and one command brings back an older version</li>
           <li>Live monitoring of requests, errors and changes in the customer data</li>
-          <li>51 automated tests and a Docker check on every upload</li>
+          <li>56 automated tests and a Docker check on every upload</li>
         </ul>
-        <ul class="stack"><li>scikit-learn</li><li>LightGBM</li><li>Optuna</li><li>SHAP</li><li>Uplift modelling</li><li>A/B testing</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+        <ul class="stack"><li>scikit-learn</li><li>LightGBM</li><li>Optuna</li><li>SHAP</li><li>Uplift modelling</li><li>K-means</li><li>A/B testing</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Streamlit</li></ul>
       </div>
       <figure class="media">
         <img src="media/retention.jpg" alt="A drafted customer offer shown as an airmail letter, stamped after the rules passed" loading="lazy">
@@ -261,9 +262,11 @@
           <li>Batch and real-time data in one fact table, without either overwriting the other</li>
           <li>Failed events retried five times, then parked in a dead-letter queue, so bad data never reaches the warehouse</li>
           <li>Integrity test: 0 of 130,000 original values changed during enrichment</li>
+          <li>30 automated tests that need no cloud account: batch and live data follow the same rules for all 10,000 rows, and loading twice changes nothing</li>
+          <li>The whole platform described in Terraform, written afterwards from the exported settings and checked with its own test</li>
           <li>Dashboard with five pages: KPIs, free exploration, drill-down, comparison and a live feed</li>
         </ul>
-        <ul class="stack"><li>BigQuery</li><li>SQL</li><li>PySpark</li><li>Dataproc Serverless</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>IAM / OIDC</li><li>Streamlit</li><li>DuckDB</li></ul>
+        <ul class="stack"><li>BigQuery</li><li>SQL</li><li>PySpark</li><li>Dataproc Serverless</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>IAM / OIDC</li><li>Terraform</li><li>Streamlit</li><li>DuckDB</li><li>pytest</li><li>GitHub Actions</li></ul>
       </div>
       <figure class="media">
         <img src="media/gcp.jpg" alt="Overview page of the live dashboard" loading="lazy">
@@ -289,6 +292,7 @@
         <ul class="highlights">
           <li>Compares two sources and found that their older months differ by one constant factor per month</li>
           <li>The same dbt project also ran on Databricks: a serverless job loaded 1.68 million rows into Delta tables, passed all tests and published them</li>
+          <li>Every day the app compares my planned hours with the hours that really were the cheapest</li>
           <li>On its first day a real correction raised a false alarm, so corrected days now wait three days before the sources are compared</li>
         </ul>
         <ul class="stack"><li>SQL</li><li>dbt</li><li>Databricks</li><li>Delta Lake</li><li>Spark</li><li>DuckDB</li><li>Python</li><li>LightGBM</li><li>XGBoost</li><li>Data tests</li><li>GitHub Actions</li><li>Streamlit</li></ul>
@@ -391,7 +395,7 @@
         <p>An autonomous agent that tests a web application for SQL injection, cross-site scripting, command injection, SSRF and CSRF. It discovers endpoints, picks the attacks that fit each input, retries when blocked, re-tests after a fix and writes a report. An authorization gate in the code limits it to its own sandbox.</p>
         <div class="result">
           <p>Separates attacks from normal user input with about 99% accuracy and explains which characters made a payload look malicious.</p>
-          <p>22 tests with 100% coverage of the core module, nine written specifically to find failures.</p>
+          <p>23 tests, nine written specifically to find failures. I found that the address check only compared the beginning of a web address, which a similar-looking address could pass. Now it compares the exact computer and port, with a test for it.</p>
         </div>
         <ul class="highlights">
           <li>Explainable AI: every decision traced to the character patterns behind it</li>
@@ -412,8 +416,8 @@
     <p class="intro">Grouped by what I have used it for, not by how many tutorials I watched.</p>
     <div class="skills">
       <div class="skill"><h3>Data engineering</h3><p>SQL, dbt, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
-      <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts</p><p class="where">Predictive maintenance platform</p></div>
-      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, XGBoost, time series forecasting</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, Power ledger, security agent</p></div>
+      <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform</p><p class="where">Predictive maintenance platform</p></div>
+      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, XGBoost, time series forecasting, clustering</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, Power ledger, Retention planner, security agent</p></div>
       <div class="skill"><h3>Experiments and decisions</h3><p>A/B testing with safe early stopping, uplift modelling, calibration, confidence intervals, expected profit, SHAP</p><p class="where">Retention planner</p></div>
       <div class="skill"><h3>LLMs, RAG and agents</h3><p>LangGraph, MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
       <div class="skill"><h3>MLOps</h3><p>MLflow model registry, rollback to older versions, drift detection, live metrics, automatic tests and Docker checks on every upload</p><p class="where">Retention planner</p></div>
@@ -446,8 +450,8 @@
   <section id="experience" aria-labelledby="exp-h">
     <h2 id="exp-h">Experience and training</h2>
     <div class="edu">
-      <div class="row"><div><b>Machine Learning Intern</b><br><span class="when">Feb 2024 – May 2024</span></div><div><b>Anurva Advanced Techserve Pvt. Ltd., Mysore, India</b><br>I worked on predicting which customers were likely to leave. I trained CatBoost and LightGBM models, compared them on ROC-AUC and recall because accuracy hides missed leavers, and used SHAP to explain which factors drove each prediction. The work used confidential company data, so the code is not public.</div></div>
-      <div class="row"><div><b>AI Internship Programme</b><br><span class="when">May 2026 – Dec 2026</span></div><div><b>Pantech Solutions</b><br>Online. Seven 30-day programmes with certificates: Python, data analytics, machine learning, deep learning, artificial intelligence, generative AI and brain-computer interfaces. I now use the EEG and generative AI parts in my own project, VierAugen.</div></div>
+      <div class="row"><div><b>Machine Learning Intern</b><br><span class="when">Feb 2024 – May 2024</span></div><div><b>Anurva Advanced Techserve Pvt. Ltd., Mysore, India</b><br>I worked on customer churn prediction: which customers are likely to leave, and why. I cleaned and explored the data in Python, built new features, and trained and tuned CatBoost and LightGBM models with cross-validation. The data was imbalanced, so I compared them on ROC-AUC and recall, because accuracy hides missed leavers. With SHAP I showed which factors drove each prediction. The company data was confidential, so the code is not public.</div></div>
+      <div class="row"><div><b>AI Internship Programme</b><br><span class="when">May 2026 – Dec 2026</span></div><div><b>Pantech Solutions</b><br>Online. Seven 30-day programmes with certificates: Python, data analytics, machine learning, deep learning, artificial intelligence, generative AI and brain-computer interfaces. I used these skills in VierAugen, my own project.</div></div>
       <div class="row"><div><b>Java Full Stack Development</b><br><span class="when">Oct 2024 – May 2025</span></div><div><b>Pentagon Space, training</b><br>Full-stack applications with Java, Spring Boot, Hibernate, React and MySQL, including REST APIs.</div></div>
       <div class="row"><div><b>AI, Machine Learning and Data Science</b><br><span class="when">Nov 2022 – Feb 2024</span></div><div><b>upGrad, professional training</b><br>Machine learning, deep learning and NLP with scikit-learn, TensorFlow, Keras, PyTorch, NLTK and spaCy, plus SQL and Tableau.</div></div>
     </div>
