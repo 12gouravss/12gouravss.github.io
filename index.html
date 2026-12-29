@@ -172,6 +172,7 @@
       <tr><td class="num">−85%</td><td class="what">fewer clicks per object when annotating images with my AI-assisted labelling tool, in my own timed study on 63 images</td><td class="src">LabelLoop</td></tr>
       <tr><td class="num">0.850</td><td class="what">land-cover mapping accuracy from satellite radar alone, on regions the model never saw</td><td class="src">LULC Sentinel-1</td></tr>
       <tr><td class="num">7.3</td><td class="what">extra visits per 100 emails when my uplift model chose the customers, compared with 4.5 when choosing by risk</td><td class="src">Retention planner</td></tr>
+      <tr><td class="num">91%</td><td class="what">of the possible saving on electricity with a simple calendar timer, compared with 12% for running at night</td><td class="src">Power ledger</td></tr>
       <tr><td class="num">90%</td><td class="what">of machine failures found in just 10% of cycles, by the early-warning rule on a GCP data platform</td><td class="src">Predictive maintenance</td></tr>
       <tr><td class="num">0</td><td class="what">of 130,000 original values changed while loading the BigQuery warehouse, checked with my integrity test</td><td class="src">Predictive maintenance</td></tr>
     </table>
@@ -179,7 +180,7 @@
 
   <section id="work" aria-labelledby="work-h">
     <h2 id="work-h">Selected projects</h2>
-    <p class="intro">Seven end-to-end projects, each with public code and measured results. Four run live, the others have a demo, a report or published models.</p>
+    <p class="intro">Eight end-to-end projects, each with public code and measured results. Five run live, the others have a demo, a report or published models.</p>
 
     <article class="project">
       <div class="body">
@@ -267,6 +268,34 @@
       <figure class="media">
         <img src="media/gcp.jpg" alt="Overview page of the live dashboard" loading="lazy">
         <figcaption>Overview page of the live dashboard</figcaption>
+      </figure>
+    </article>
+
+    <article class="project">
+      <div class="body">
+        <h3>Power ledger: can public energy data be trusted?</h3>
+        <p class="meta">Data engineering with dbt, personal project.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://gourav-power-ledger.streamlit.app/">Live demo</a>
+          <a class="btn" href="https://github.com/12gouravss/power-ledger">Source code</a>
+        </div>
+        <p>Public electricity data is corrected for months after it first appears. If a pipeline overwrites the old numbers, nobody can explain later why a report said something else. My pipeline collects two public German sources every day, keeps every version of every number and can rebuild any table as it was known on an earlier day.</p>
+        <p>New tables are published only when all tests pass. If one source is down, the other keeps running.</p>
+        <div class="result">
+          <p>From March to September electricity is cheap at midday, not at night. Since 2025 a simple calendar timer reached 91% of the possible saving on market prices, and running at night 12%. I chose its months from 2023 and 2024 only.</p>
+          <p>I damaged 84 deliveries on purpose, in 14 ways I picked. Standard tests noticed 12. With my tests about meaning, such as no sun at night, the pipeline noticed 78.</p>
+          <p>Solar power earned 76% of the average price in 2023 and 52% in 2026.</p>
+        </div>
+        <ul class="highlights">
+          <li>Compares two sources and found that their older months differ by one constant factor per month</li>
+          <li>The same dbt models give the same results on DuckDB and on Spark with Delta</li>
+          <li>On its first day a real correction raised a false alarm, so corrected days now wait three days before the sources are compared</li>
+        </ul>
+        <ul class="stack"><li>SQL</li><li>dbt</li><li>DuckDB</li><li>Spark / Delta</li><li>Python</li><li>Data tests</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+      </div>
+      <figure class="media">
+        <img src="media/power.jpg" alt="Price of a four-hour job by rule and by month" loading="lazy">
+        <figcaption>The price of a four-hour job by rule and by month</figcaption>
       </figure>
     </article>
 
@@ -382,7 +411,7 @@
     <h2 id="skills-h">What I work with</h2>
     <p class="intro">Grouped by what I have used it for, not by how many tutorials I watched.</p>
     <div class="skills">
-      <div class="skill"><h3>Data engineering</h3><p>SQL, PySpark, BigQuery, star schemas, incremental MERGE loads, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Predictive maintenance platform, course pipelines</p></div>
+      <div class="skill"><h3>Data engineering</h3><p>SQL, dbt, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
       <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts</p><p class="where">Predictive maintenance platform</p></div>
       <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, security agent</p></div>
       <div class="skill"><h3>Experiments and decisions</h3><p>A/B testing with safe early stopping, uplift modelling, calibration, confidence intervals, expected profit, SHAP</p><p class="where">Retention planner</p></div>
