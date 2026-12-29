@@ -370,14 +370,16 @@
         <p>An AI agent that reads live news about the BMW Group and answers the question a strategy team asks: if you were the CEO today, what would you do next, and why? Everything runs on local open-source models, with no paid LLM API.</p>
         <div class="result">
           <p>From 1,826 collected articles it produces a CEO briefing and three recommendations, each traceable to the articles behind it. The live demo shows a smaller, saved set of about 400.</p>
+          <p>I tested the search with 81 questions of my own. Searching by meaning found a right article in the first five results in 91% of the test questions, keyword search in 61%. It was as good as my longer chain with a reranker and roughly ten times faster, so I kept the simpler version.</p>
         </div>
         <ul class="highlights">
-          <li>Hybrid retrieval: BM25 keyword search and vector search, fused and reranked with a cross-encoder</li>
+          <li>Seven ways to search compared, from BM25 keywords to hybrid retrieval with a cross-encoder reranker</li>
+          <li>Every step of the agent is recorded in the OpenTelemetry format, with time and tokens</li>
           <li>Self-correcting agent loop: scores its confidence, searches again when unsure and critiques its own conclusions</li>
           <li>News from five sources, deduplicated down to about 2,000 unique chunks</li>
           <li>Tested in CI with GitHub Actions and packaged with Docker</li>
         </ul>
-        <ul class="stack"><li>Qwen 2.5 14B</li><li>Ollama</li><li>bge-m3</li><li>bge-reranker</li><li>LanceDB</li><li>BM25</li><li>Gradio</li><li>Plotly</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <ul class="stack"><li>Qwen 2.5 14B</li><li>Ollama</li><li>bge-m3</li><li>bge-reranker</li><li>LanceDB</li><li>BM25</li><li>OpenTelemetry</li><li>Gradio</li><li>Plotly</li><li>Docker</li><li>GitHub Actions</li></ul>
       </div>
       <figure class="media">
         <video src="media/bmw.mp4" poster="media/bmw.jpg" autoplay muted loop playsinline preload="none" aria-label="The dashboard answering a strategy question with sources"></video>
@@ -419,7 +421,7 @@
       <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform</p><p class="where">Predictive maintenance platform</p></div>
       <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, XGBoost, time series forecasting, clustering</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, Power ledger, Retention planner, security agent</p></div>
       <div class="skill"><h3>Experiments and decisions</h3><p>A/B testing with safe early stopping, uplift modelling, calibration, confidence intervals, expected profit, SHAP</p><p class="where">Retention planner</p></div>
-      <div class="skill"><h3>LLMs, RAG and agents</h3><p>LangGraph, MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
+      <div class="skill"><h3>LLMs, RAG and agents</h3><p>LangGraph, MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking, measuring search quality, tracing with OpenTelemetry</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
       <div class="skill"><h3>MLOps</h3><p>MLflow model registry, rollback to older versions, drift detection, live metrics, automatic tests and Docker checks on every upload</p><p class="where">Retention planner</p></div>
       <div class="skill"><h3>Apps and APIs</h3><p>FastAPI, Flask, React with TypeScript, Streamlit, Gradio, PostgreSQL, n8n workflows, REST APIs with signed callbacks</p><p class="where">LabelLoop, VierAugen, Retention planner</p></div>
       <div class="skill"><h3>Shipping and testing</h3><p>Docker and Docker Compose, Git and GitHub Actions, pytest and coverage, Hugging Face, Streamlit Cloud</p><p class="where">All projects</p></div>
@@ -432,7 +434,7 @@
     <div class="ways">
       <div class="way"><h3>I measure instead of claiming</h3><p>I timed LabelLoop against manual labelling on 63 images, tested the retention planner on a real email campaign, scored the radar model on regions it never trained on, and compared 130,000 warehouse values with the originals.</p></div>
       <div class="way"><h3>I write down why</h3><p>My projects keep decision logs with the choice, the rejected alternative and the evidence, so a teammate can follow the reasoning months later.</p></div>
-      <div class="way"><h3>I look for where things break</h3><p>I report what did not work, such as a personalisation model that did not beat one good email for everybody. I also write tests that try to break the code, not only confirm it works.</p></div>
+      <div class="way"><h3>I look for where things break</h3><p>I report what did not work, such as a personalisation model that did not beat one good email for everybody, and a long search chain that was no better than a simple one. I also write tests that try to break the code, not only confirm it works.</p></div>
     </div>
   </section>
 
