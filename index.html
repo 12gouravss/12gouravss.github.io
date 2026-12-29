@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gourav Sathegala Somanna – AI and data engineering</title>
-<meta name="description" content="AI engineer and MSc Applied Data Science and AI student in Heidelberg: LLM agents, machine learning, computer vision and cloud data platforms, each project with measured results. Open to Werkstudent roles, internships and a master's thesis.">
+<title>Gourav Sathegala Somanna – AI, data science and data engineering, Mannheim</title>
+<meta name="description" content="AI engineer and MSc Applied Data Science and AI student based in Mannheim, Germany: LLM agents, RAG, machine learning, computer vision and cloud data platforms, each project with measured results. Open to Werkstudent roles, internships and a master's thesis.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://12gouravss.github.io/">
 <meta property="og:title" content="Gourav Sathegala Somanna – AI and data engineering">
@@ -234,7 +234,8 @@
           <li>LightGBM was not clearly better than logistic regression, so the simpler model stays in use</li>
           <li>A worse model can't go live, and one command brings back an older version</li>
           <li>Live monitoring of requests, errors and changes in the customer data</li>
-          <li>56 automated tests and a Docker check on every upload</li>
+          <li>Ready for Azure Container Apps: one command uploads the API and protects it with a key. Checked automatically, not yet run on a real account</li>
+          <li>60 automated tests and a Docker check on every upload</li>
         </ul>
         <ul class="stack"><li>scikit-learn</li><li>LightGBM</li><li>Optuna</li><li>SHAP</li><li>Uplift modelling</li><li>K-means</li><li>A/B testing</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>GitHub Actions</li><li>Streamlit</li></ul>
       </div>
@@ -263,10 +264,11 @@
           <li>Failed events retried five times, then parked in a dead-letter queue, so bad data never reaches the warehouse</li>
           <li>Integrity test: 0 of 130,000 original values changed during enrichment</li>
           <li>30 automated tests that need no cloud account: batch and live data follow the same rules for all 10,000 rows, and loading twice changes nothing</li>
+          <li>Apache Airflow runs the batch path in seven steps. New data must pass seven checks before it reaches the fact table. Tested completely on one computer, not yet in the cloud</li>
           <li>The whole platform described in Terraform, written afterwards from the exported settings and checked with its own test</li>
           <li>Dashboard with five pages: KPIs, free exploration, drill-down, comparison and a live feed</li>
         </ul>
-        <ul class="stack"><li>BigQuery</li><li>SQL</li><li>PySpark</li><li>Dataproc Serverless</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>IAM / OIDC</li><li>Terraform</li><li>Streamlit</li><li>DuckDB</li><li>pytest</li><li>GitHub Actions</li></ul>
+        <ul class="stack"><li>BigQuery</li><li>SQL</li><li>PySpark</li><li>Dataproc Serverless</li><li>Apache Airflow</li><li>Pub/Sub</li><li>Cloud Run</li><li>Cloud Scheduler</li><li>IAM / OIDC</li><li>Terraform</li><li>Streamlit</li><li>DuckDB</li><li>pytest</li><li>GitHub Actions</li></ul>
       </div>
       <figure class="media">
         <img src="media/gcp.jpg" alt="Overview page of the live dashboard" loading="lazy">
@@ -375,11 +377,11 @@
         <ul class="highlights">
           <li>Seven ways to search compared, from BM25 keywords to hybrid retrieval with a cross-encoder reranker</li>
           <li>Every step of the agent is recorded in the OpenTelemetry format, with time and tokens</li>
-          <li>Self-correcting agent loop: scores its confidence, searches again when unsure and critiques its own conclusions</li>
+          <li>A team of agents built with LangGraph: planner, researchers, three analysts, judge, writer and checkers. It searches again when unsure, and a rejected recommendation is written again once</li>
           <li>News from five sources, deduplicated down to about 2,000 unique chunks</li>
           <li>Tested in CI with GitHub Actions and packaged with Docker</li>
         </ul>
-        <ul class="stack"><li>Qwen 2.5 14B</li><li>Ollama</li><li>bge-m3</li><li>bge-reranker</li><li>LanceDB</li><li>BM25</li><li>OpenTelemetry</li><li>Gradio</li><li>Plotly</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <ul class="stack"><li>Qwen 2.5 14B</li><li>LangGraph</li><li>LangChain</li><li>Ollama</li><li>bge-m3</li><li>bge-reranker</li><li>LanceDB</li><li>BM25</li><li>OpenTelemetry</li><li>Gradio</li><li>Plotly</li><li>Docker</li><li>GitHub Actions</li></ul>
       </div>
       <figure class="media">
         <video src="media/bmw.mp4" poster="media/bmw.jpg" autoplay muted loop playsinline preload="none" aria-label="The dashboard answering a strategy question with sources"></video>
@@ -417,11 +419,11 @@
     <h2 id="skills-h">What I work with</h2>
     <p class="intro">Grouped by what I have used it for, not by how many tutorials I watched.</p>
     <div class="skills">
-      <div class="skill"><h3>Data engineering</h3><p>SQL, dbt, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
-      <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform</p><p class="where">Predictive maintenance platform</p></div>
+      <div class="skill"><h3>Data engineering</h3><p>ETL and ELT pipelines, SQL, dbt, Apache Airflow, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
+      <div class="skill"><h3>Cloud</h3><p>Google Cloud Platform (GCP): Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform</p><p class="where">Predictive maintenance platform</p></div>
       <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, XGBoost, time series forecasting, clustering</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, Power ledger, Retention planner, security agent</p></div>
       <div class="skill"><h3>Experiments and decisions</h3><p>A/B testing with safe early stopping, uplift modelling, calibration, confidence intervals, expected profit, SHAP</p><p class="where">Retention planner</p></div>
-      <div class="skill"><h3>LLMs, RAG and agents</h3><p>LangGraph, MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking, measuring search quality, tracing with OpenTelemetry</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
+      <div class="skill"><h3>LLMs, RAG and agents</h3><p>Large language models (LLM), retrieval-augmented generation (RAG), multi-agent systems with LangGraph and LangChain, MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking, measuring search quality, tracing with OpenTelemetry</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
       <div class="skill"><h3>MLOps</h3><p>MLflow model registry, rollback to older versions, drift detection, live metrics, automatic tests and Docker checks on every upload</p><p class="where">Retention planner</p></div>
       <div class="skill"><h3>Apps and APIs</h3><p>FastAPI, Flask, React with TypeScript, Streamlit, Gradio, PostgreSQL, n8n workflows, REST APIs with signed callbacks</p><p class="where">LabelLoop, VierAugen, Retention planner</p></div>
       <div class="skill"><h3>Shipping and testing</h3><p>Docker and Docker Compose, Git and GitHub Actions, pytest and coverage, Hugging Face, Streamlit Cloud</p><p class="where">All projects</p></div>
@@ -464,6 +466,7 @@
     <div class="edu">
       <div class="row"><div><b>MSc Applied Data Science and AI</b><br><span class="when">2025 – 2027, now in 3rd semester</span></div><div>SRH University Heidelberg</div></div>
       <div class="row"><div><b>B.E. Computer Science and Engineering</b><br><span class="when">2020 – 2024</span></div><div>Vidyavardhaka College of Engineering, India</div></div>
+      <div class="row"><div><b>Location</b></div><div>Mannheim, Germany. Open to jobs in all of Germany</div></div>
       <div class="row"><div><b>Languages</b></div><div>English fluent, German A2 and learning</div></div>
     </div>
   </section>
