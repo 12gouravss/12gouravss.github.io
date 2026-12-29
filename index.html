@@ -157,7 +157,7 @@
 
   <div class="hero">
     <h1><span>Gourav</span><span>Sathegala</span><span>Somanna</span></h1>
-    <p class="lede">AI engineer working on LLM agents, machine learning and computer vision, on a solid base of cloud data engineering. I build end to end, from raw data to the app people use, and I measure whether it works.</p>
+    <p class="lede">I build LLM agents, machine learning models and computer vision tools, and the cloud data pipelines they need. I like to take a project from the raw data to an app you can open, and then test if it really works.</p>
     <p class="sub">MSc Applied Data Science and AI, SRH University Heidelberg, 3rd semester. English fluent, German A2 and learning.</p>
     <p class="looking">Open to an internship, ideally with a master's thesis in the company, or a Werkstudent role in AI, data science or data engineering. I can start now.</p>
     <p class="links">
@@ -180,7 +180,7 @@
 
   <section id="work" aria-labelledby="work-h">
     <h2 id="work-h">Selected projects</h2>
-    <p class="intro">Eight end-to-end projects, each with public code and measured results. Five run live, the others have a demo, a report or published models.</p>
+    <p class="intro">These are my eight projects. The code is public for all of them. Five run live, and for the others there is a demo, a report or a published model.</p>
 
     <article class="project">
       <div class="body">
@@ -190,14 +190,14 @@
           <a class="btn primary" href="https://vieraugen-a8cbeddk3ovbhqurz7t9aq.streamlit.app/">Live demo</a>
           <a class="btn" href="https://github.com/12gouravss/vieraugen">Source code</a>
         </div>
-        <p>AI agents now pay invoices, refund customers and grant system access, and a person is supposed to approve each step. After hundreds of approvals, people stop looking. VierAugen checks the action and also whether the reviewer is still paying attention.</p>
-        <p>It also checks German e-invoices: a ZUGFeRD file has a PDF that people read and hidden data that software books. VierAugen finds invoices where the two do not match.</p>
-        <p>If the action is risky and the reviewer seems tired, a second person must approve. Others can use it with their own rules and records, and protect any Python function or AI-agent tool with one line.</p>
+        <p>AI agents can now pay invoices, refund customers and give people system access. Someone is supposed to approve each step, but after a few hundred approvals most of us stop looking. So VierAugen checks the action, and it also checks if the reviewer is still paying attention.</p>
+        <p>It can also check German e-invoices. A ZUGFeRD file has a PDF for people and hidden data for the accounting software, and VierAugen finds invoices where the two do not match.</p>
+        <p>If the action is risky and the reviewer seems tired, a second person has to approve it. You can use it with your own rules and records, and one line is enough to protect a Python function or an agent's tool.</p>
         <div class="result">
-          <p>E-invoice check: found all 189 manipulated versions of public sample invoices, 97 of them made from files kept aside while the rules were first written.</p>
-          <p>Tested with n8n: a rejected payment stopped, and an approved one continued only after the second person.</p>
-          <p>Local language model (Qwen2.5 14B): on 20 new texts written by two other people, it found all 10 hidden problems, which the fixed checks cannot see, with 3 false alarms in 10 harmless texts. A second look at its own warnings brought these down from 5.</p>
-          <p>EEG tiredness model: my first version reached 76% with only four people, too few to trust. I tested again with 15 people and compared LightGBM and PyTorch models. The best reached 79% balanced accuracy on people it had never seen (95% interval 74–85%, guessing is 50%).</p>
+          <p>The e-invoice check found all 189 manipulated versions of public sample invoices. 97 of them came from files I had kept aside while writing the first rules.</p>
+          <p>I tried it with n8n. A rejected payment stopped, and an approved one only went on after the second person had agreed.</p>
+          <p>Two other people wrote 20 new texts for me to test the local language model (Qwen2.5 14B). It found all 10 hidden problems, which the fixed checks cannot see. It also gave 3 false alarms in the 10 harmless texts. Before I let it look at its own warnings a second time, there were 5.</p>
+          <p>My first EEG model for tiredness reached 76%, but with only four people I could not trust that. I tested again with 15 people and compared LightGBM and PyTorch models. The best one got 79% balanced accuracy on people it had never seen (95% interval 74–85%, guessing is 50%).</p>
         </div>
         <ul class="highlights">
           <li>A language-model agent reads free text, searches company rules and compares the text with each rule. It can never lower the risk found by the fixed checks</li>
@@ -221,14 +221,14 @@
           <a class="btn primary" href="https://gourav-retention-planner.streamlit.app/">Live demo</a>
           <a class="btn" href="https://github.com/12gouravss/retention-planner">Source code</a>
         </div>
-        <p>During my internship I predicted customer churn on confidential company data. This project takes the same problem further on public data. A list of customers who may leave is not enough: a company also needs to know who is worth an offer and whose decision an offer can really change.</p>
-        <p>The planner turns the risk into expected profit within a budget. A language model drafts the offer, fixed rules check it, and a person approves it in VierAugen before anything is sent.</p>
+        <p>During my internship I predicted customer churn on confidential company data. Here I went further with the same problem, on public data. A list of customers who may leave does not tell a company who is worth an offer, or who would stay because of one.</p>
+        <p>The planner uses the risk to work out the expected profit within a budget. A language model writes a draft of the offer and fixed rules check it. Nothing is sent before a person approves it in VierAugen.</p>
         <p>The churn data is a public IBM sample about a fictional company. The email test is a published campaign from another company.</p>
         <div class="result">
-          <p>In a real email test with 42,693 customers, my uplift model brought 7.3 extra visits per 100 emails. Choosing the customers least likely to come back brought 4.5 (95% interval of the difference: 1.5 to 4.1).</p>
-          <p>Checking a test 42 times gave 32% false alarms in 2,000 simulated tests without any effect. The safe method I built in stays at 2%.</p>
+          <p>On a real email test with 42,693 customers, my uplift model got 7.3 extra visits per 100 emails. When I chose the customers least likely to come back, it was 4.5 (95% interval of the difference: 1.5 to 4.1).</p>
+          <p>If you look at an A/B test again and again, you find effects that are not there. In 2,000 simulated tests with no effect, checking 42 times gave 32% false alarms. The method I use now stays at 2%.</p>
           <p>Picking a personal email for each customer did not beat one good email for everybody, so I left that model out.</p>
-          <p>Clustering found three customer groups that come out almost the same on new samples. 44% of the new customers without a long contract left, and only 9% to 12% of the other two groups. For choosing whom to contact, the churn model is still better, so the groups only help to understand the customers.</p>
+          <p>Clustering found three customer groups that come out almost the same on new samples. 44% of the new customers without a long contract left, and only 9% to 12% of the other two groups. The churn model is still better for choosing whom to contact, so I only use the groups to understand the customers.</p>
         </div>
         <ul class="highlights">
           <li>LightGBM was not clearly better than logistic regression, so the simpler model stays in use</li>
@@ -253,10 +253,10 @@
           <a class="btn primary" href="https://gcp-predictive-maintenance-platform-8njlzcvaaohugblz6jsgfp.streamlit.app/">Live dashboard</a>
           <a class="btn" href="https://github.com/12gouravss/gcp-predictive-maintenance-platform">Source code</a>
         </div>
-        <p>A manufacturer's machine sensor data sat in flat files, so maintenance only reacted after a breakdown. This serverless platform on Google Cloud turns that data into early warnings: PySpark cleans the history, new machine events stream through Pub/Sub into Cloud Run, and a live dashboard reads a BigQuery warehouse.</p>
-        <p>The warehouse is a BigQuery star schema with an incremental MERGE load, so batch and streaming share one table. I chose this because a full reload would have deleted the live sensor rows. Access runs through least-privilege service accounts with OIDC, and a data-integrity test guards the enrichment step.</p>
+        <p>When machine data only sits in files, maintenance starts after something has already broken. This platform on Google Cloud uses the data for early warnings. PySpark cleans the history, new machine events come in through Pub/Sub and Cloud Run, and a live dashboard reads from BigQuery.</p>
+        <p>I designed the warehouse as a star schema in BigQuery. Batch and streaming data share one table, and I load it with an incremental MERGE because a full reload would have deleted the live rows. The service accounts only get the access they need (IAM with OIDC), and a test checks that the enrichment step does not change the original data.</p>
         <div class="result">
-          <p>A rule-based risk level flags 10% of cycles that contain 90% of failures: a short daily inspection list instead of checking every machine.</p>
+          <p>The risk level marks 10% of the cycles, and 90% of the failures are in there. So maintenance gets a short list for the day and does not have to check every machine.</p>
           <p>Partitioning and clustering cut a 7-day query from 282.71 KB to 19.04 KB scanned (−93%). Total cloud cost: under USD 5.</p>
         </div>
         <ul class="highlights">
@@ -284,11 +284,11 @@
           <a class="btn primary" href="https://gourav-power-ledger.streamlit.app/">Live demo</a>
           <a class="btn" href="https://github.com/12gouravss/power-ledger">Source code</a>
         </div>
-        <p>Public electricity data is corrected for months after it first appears. If a pipeline overwrites the old numbers, nobody can explain later why a report said something else. My pipeline collects two public German sources every day, keeps every version of every number and can rebuild any table as it was known on an earlier day.</p>
+        <p>Public electricity data is corrected for months after it first appears. If a pipeline overwrites the old numbers, nobody can explain later why a report said something else. Mine collects two public German sources every day and keeps every version of a number, so I can rebuild a table as it looked on an earlier day.</p>
         <p>New tables are published only when all tests pass. If one source is down, the other keeps running.</p>
         <div class="result">
           <p>From March to September electricity is cheap at midday, not at night. Since 2025 a simple calendar timer reached 91% of the possible saving on market prices, and running at night 12%. I chose its months from 2023 and 2024 only. My own price forecast, an average of a linear model, LightGBM and XGBoost, reached 96% on 728 days it had not seen.</p>
-          <p>I damaged 84 deliveries on purpose, in 14 ways I picked. Standard tests noticed 12. With my tests about meaning, such as no sun at night, the pipeline noticed 78.</p>
+          <p>To see if my tests are any good, I damaged 84 deliveries on purpose, in 14 ways I picked. The standard tests noticed 12. With my own tests, for example that there is no solar power at night, it was 78.</p>
           <p>Solar power earned 76% of the average price in 2023 and 52% in 2026.</p>
         </div>
         <ul class="highlights">
@@ -313,10 +313,10 @@
           <a class="btn" href="https://github.com/12gouravss/labelloop">Source code</a>
           <a class="btn" href="https://github.com/12gouravss/labelloop/tree/main/report">Project report</a>
         </div>
-        <p>Labelling images by hand is the slowest part of most computer-vision projects. LabelLoop lets users define their own labels, upload any image type and outline objects with three foundation models, then export a ready-to-train dataset in COCO or YOLO format.</p>
-        <p>I wrote the canvas, the API and the model service myself, without forking an existing annotation tool.</p>
+        <p>Labelling images by hand takes a lot of time. In LabelLoop you define your own labels, upload your images and let three pretrained models help you outline the objects. At the end you export the dataset in COCO or YOLO format and can train with it.</p>
+        <p>The canvas, the API and the model service are built from scratch, without forking an existing annotation tool.</p>
         <div class="result">
-          <p>In my own timed study on 63 images, actions per object fell from 30.3 to 4.7 and time from 81 to 44 seconds, with outlines as accurate as manual ones. Missed objects rose from 4 to 12, so I added a check that finds 78% of forgotten objects.</p>
+          <p>I timed myself on 63 images. By hand I needed 30.3 actions and 81 seconds per object, with the tool 4.7 actions and 44 seconds, and the outlines were just as accurate. But I missed more objects, 12 where it was 4 before, so I added a check that finds 78% of forgotten objects.</p>
           <p>SAM 2.1 needs 3.0 instead of 6.7 actions per object compared with the GrabCut baseline (95% CI of the difference: 2.9–4.3).</p>
         </div>
         <ul class="highlights">
@@ -342,9 +342,9 @@
           <a class="btn" href="https://huggingface.co/Gouravss/lulc-sentinel1">Model on Hugging Face</a>
           <a class="btn" href="https://huggingface.co/datasets/Gouravss/lulc-sentinel1-data">Dataset on Hugging Face</a>
         </div>
-        <p>Optical satellites cannot see through clouds or at night. Radar can, but it has no colour, which makes land cover harder to tell apart. I trained a U-Net that maps seven land-cover classes from Sentinel-1 radar alone and built a prototype that produces twelve monthly maps for any location.</p>
+        <p>Normal satellite photos do not help when it is cloudy or dark. Radar still works then, but it has no colour, so it is harder to tell a field from a meadow. I trained a U-Net that maps seven land-cover classes from Sentinel-1 radar alone, and built a prototype that makes twelve monthly maps for a place you choose.</p>
         <div class="result">
-          <p>A model using one month of images reached 0.818 overall accuracy. I trained on the full year instead and reached 0.850 on three European regions it had never seen.</p>
+          <p>With one month of images the model reached 0.818 overall accuracy on three European regions it had never seen. With the full year it reached 0.850.</p>
           <p>For Mannheim, built-up area matches Google's independent Dynamic World map within 1.3 percentage points.</p>
         </div>
         <ul class="highlights">
@@ -369,10 +369,10 @@
           <a class="btn primary" href="https://gouravss-bmw-strategic-intelligence.hf.space/">Live demo</a>
           <a class="btn" href="https://github.com/12gouravss/bmw-strategic-intelligence">Source code</a>
         </div>
-        <p>An AI agent that reads live news about the BMW Group and answers the question a strategy team asks: if you were the CEO today, what would you do next, and why? Everything runs on local open-source models, with no paid LLM API.</p>
+        <p>This agent reads news about the BMW Group and tries to answer one question: if you were the CEO today, what would you do next, and why? It runs on local open-source models, so I don't pay for an LLM API.</p>
         <div class="result">
-          <p>From 1,826 collected articles it produces a CEO briefing and three recommendations, each traceable to the articles behind it. The live demo shows a smaller, saved set of about 400.</p>
-          <p>I tested the search with 81 questions of my own. Searching by meaning found a right article in the first five results in 91% of the test questions, keyword search in 61%. It was as good as my longer chain with a reranker and roughly ten times faster, so I kept the simpler version.</p>
+          <p>I collected 1,826 articles. From them the agent writes a CEO briefing and three recommendations, and you can open the articles behind each one. The live demo shows a smaller, saved set of about 400.</p>
+          <p>To test the search I wrote 81 questions. Searching by meaning had a right article in the first five results for 91% of them, keyword search for 61%. My longer chain with a reranker was no better and roughly ten times slower, so I went back to the simple version.</p>
         </div>
         <ul class="highlights">
           <li>Seven ways to search compared, from BM25 keywords to hybrid retrieval with a cross-encoder reranker</li>
@@ -397,15 +397,15 @@
         <div class="actions">
           <a class="btn" href="https://github.com/12gouravss/responsible-offensive-testing-agent">Source code</a>
         </div>
-        <p>An autonomous agent that tests a web application for SQL injection, cross-site scripting, command injection, SSRF and CSRF. It discovers endpoints, picks the attacks that fit each input, retries when blocked, re-tests after a fix and writes a report. An authorization gate in the code limits it to its own sandbox.</p>
+        <p>This agent tests a web application for SQL injection, cross-site scripting, command injection, SSRF and CSRF. It finds the endpoints on its own and picks the attacks that fit each input. If one is blocked it tries again, and after a fix it tests once more and writes a report. The code only lets it run against its own sandbox.</p>
         <div class="result">
-          <p>Separates attacks from normal user input with about 99% accuracy and explains which characters made a payload look malicious.</p>
-          <p>23 tests, nine written specifically to find failures. I found that the address check only compared the beginning of a web address, which a similar-looking address could pass. Now it compares the exact computer and port, with a test for it.</p>
+          <p>It tells attacks from normal user input with about 99% accuracy and shows which characters looked suspicious.</p>
+          <p>It has 23 tests, and nine of them are there to find weak points. I found one in the address check. It only compared the beginning of a web address, so a similar-looking address could get through. Now it compares the exact computer and port, and there is a test for it.</p>
         </div>
         <ul class="highlights">
           <li>Explainable AI: every decision traced to the character patterns behind it</li>
           <li>Leave-one-attack-out test shows the model flags unseen attack types for human review</li>
-          <li>Responsible AI built in: sandbox-only gate, audit log and a fairness check across attack types</li>
+          <li>Runs only in the sandbox, keeps an audit log and has a fairness check across attack types</li>
         </ul>
         <ul class="stack"><li>scikit-learn</li><li>TF-IDF</li><li>Flask</li><li>Streamlit</li><li>pytest</li><li>coverage</li></ul>
       </div>
@@ -418,7 +418,7 @@
 
   <section id="skills" aria-labelledby="skills-h">
     <h2 id="skills-h">What I work with</h2>
-    <p class="intro">Grouped by what I have used it for, not by how many tutorials I watched.</p>
+    <p class="intro">Tools I have used in the projects above, in my internship or in my studies.</p>
     <div class="skills">
       <div class="skill"><h3>Data engineering</h3><p>ETL and ELT pipelines, SQL, dbt, Apache Airflow, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
       <div class="skill"><h3>Cloud</h3><p>Google Cloud Platform (GCP): Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform</p><p class="where">Predictive maintenance platform</p></div>
@@ -433,11 +433,11 @@
 
   <section aria-labelledby="ways-h">
     <h2 id="ways-h">How I work</h2>
-    <p class="intro">Three habits you can check in the code.</p>
+    <p class="intro">You can check these in the code.</p>
     <div class="ways">
-      <div class="way"><h3>I measure instead of claiming</h3><p>I timed LabelLoop against manual labelling on 63 images, tested the retention planner on a real email campaign, scored the radar model on regions it never trained on, and compared 130,000 warehouse values with the originals.</p></div>
-      <div class="way"><h3>I write down why</h3><p>My projects keep decision logs with the choice, the rejected alternative and the evidence, so a teammate can follow the reasoning months later.</p></div>
-      <div class="way"><h3>I look for where things break</h3><p>I report what did not work, such as a personalisation model that did not beat one good email for everybody, and a long search chain that was no better than a simple one. I also write tests that try to break the code, not only confirm it works.</p></div>
+      <div class="way"><h3>I test my results</h3><p>I timed LabelLoop against labelling by hand on 63 images. The retention planner was tested on a real email campaign, and the radar model on regions it had never seen. In the cloud project I compared 130,000 values with the originals.</p></div>
+      <div class="way"><h3>I write down my decisions</h3><p>In several projects I keep a log of what I chose, what I decided against and why. After a few months I would not remember it, and a teammate could not know it.</p></div>
+      <div class="way"><h3>I also show what did not work</h3><p>My model for personal emails did not beat one good email for everybody. A long search chain was no better than the simple one. You can read both in the projects. I also write tests that try to break my code.</p></div>
     </div>
   </section>
 
@@ -455,10 +455,10 @@
   <section id="experience" aria-labelledby="exp-h">
     <h2 id="exp-h">Experience and training</h2>
     <div class="edu">
-      <div class="row"><div><b>Machine Learning Intern</b><br><span class="when">Feb 2024 – May 2024</span></div><div><b>Anurva Advanced Techserve Pvt. Ltd., Mysore, India</b><br>I worked on customer churn prediction: which customers are likely to leave, and why. I cleaned and explored the data in Python, built new features, and trained and tuned CatBoost and LightGBM models with cross-validation. The data was imbalanced, so I compared them on ROC-AUC and recall, because accuracy hides missed leavers. With SHAP I showed which factors drove each prediction. The company data was confidential, so the code is not public.</div></div>
-      <div class="row"><div><b>AI Internship Programme</b><br><span class="when">May 2026 – Dec 2026</span></div><div><b>Pantech Solutions</b><br>Online. Seven 30-day programmes with certificates: Python, data analytics, machine learning, deep learning, artificial intelligence, generative AI and brain-computer interfaces. I used these skills in VierAugen, my own project.</div></div>
-      <div class="row"><div><b>Java Full Stack Development</b><br><span class="when">Oct 2024 – May 2025</span></div><div><b>Pentagon Space, training</b><br>Full-stack applications with Java, Spring Boot, Hibernate, React and MySQL, including REST APIs.</div></div>
-      <div class="row"><div><b>AI, Machine Learning and Data Science</b><br><span class="when">Nov 2022 – Feb 2024</span></div><div><b>upGrad, professional training</b><br>Machine learning, deep learning and NLP with scikit-learn, TensorFlow, Keras, PyTorch, NLTK and spaCy, plus SQL and Tableau.</div></div>
+      <div class="row"><div><b>Machine Learning Intern</b><br><span class="when">Feb 2024 – May 2024</span></div><div><b>Anurva Advanced Techserve Pvt. Ltd., Mysore, India</b><br>I worked on customer churn prediction, so finding out which customers are likely to leave, and why. I cleaned and explored the data in Python, built new features, and trained and tuned CatBoost and LightGBM models with cross-validation. The data was imbalanced, so I compared them on ROC-AUC and recall. Accuracy can look good even when a model misses many of the customers who leave. With SHAP I showed which factors were behind each prediction. The company's data is confidential, so I can't show the code.</div></div>
+      <div class="row"><div><b>AI Internship Programme</b><br><span class="when">May 2026 – Dec 2026</span></div><div><b>Pantech Solutions</b><br>I finished seven 30-day tracks online, each with a certificate: Python, data analytics, machine learning, deep learning, artificial intelligence, generative AI and brain-computer interfaces. I used what I learned in my own project VierAugen.</div></div>
+      <div class="row"><div><b>Java Full Stack Development</b><br><span class="when">Oct 2024 – May 2025</span></div><div><b>Pentagon Space, training</b><br>I learned to build full-stack applications with Java, Spring Boot, Hibernate, React and MySQL, including REST APIs.</div></div>
+      <div class="row"><div><b>AI, Machine Learning and Data Science</b><br><span class="when">Nov 2022 – Feb 2024</span></div><div><b>upGrad, professional training</b><br>I learned machine learning, deep learning and NLP with scikit-learn, TensorFlow, Keras, PyTorch, NLTK and spaCy, plus SQL and Tableau.</div></div>
     </div>
   </section>
 
