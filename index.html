@@ -282,7 +282,7 @@
         <p>Public electricity data is corrected for months after it first appears. If a pipeline overwrites the old numbers, nobody can explain later why a report said something else. My pipeline collects two public German sources every day, keeps every version of every number and can rebuild any table as it was known on an earlier day.</p>
         <p>New tables are published only when all tests pass. If one source is down, the other keeps running.</p>
         <div class="result">
-          <p>From March to September electricity is cheap at midday, not at night. Since 2025 a simple calendar timer reached 91% of the possible saving on market prices, and running at night 12%. I chose its months from 2023 and 2024 only.</p>
+          <p>From March to September electricity is cheap at midday, not at night. Since 2025 a simple calendar timer reached 91% of the possible saving on market prices, and running at night 12%. I chose its months from 2023 and 2024 only. My own price forecast, an average of a linear model, LightGBM and XGBoost, reached 96% on 728 days it had not seen.</p>
           <p>I damaged 84 deliveries on purpose, in 14 ways I picked. Standard tests noticed 12. With my tests about meaning, such as no sun at night, the pipeline noticed 78.</p>
           <p>Solar power earned 76% of the average price in 2023 and 52% in 2026.</p>
         </div>
@@ -291,7 +291,7 @@
           <li>The same dbt project also ran on Databricks: a serverless job loaded 1.68 million rows into Delta tables, passed all tests and published them</li>
           <li>On its first day a real correction raised a false alarm, so corrected days now wait three days before the sources are compared</li>
         </ul>
-        <ul class="stack"><li>SQL</li><li>dbt</li><li>Databricks</li><li>Delta Lake</li><li>Spark</li><li>DuckDB</li><li>Python</li><li>Data tests</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+        <ul class="stack"><li>SQL</li><li>dbt</li><li>Databricks</li><li>Delta Lake</li><li>Spark</li><li>DuckDB</li><li>Python</li><li>LightGBM</li><li>XGBoost</li><li>Data tests</li><li>GitHub Actions</li><li>Streamlit</li></ul>
       </div>
       <figure class="media">
         <img src="media/power.jpg" alt="One day drawn as a sky from midnight to midnight, with the power price as a line and the cheapest four hours marked" loading="lazy">
@@ -413,7 +413,7 @@
     <div class="skills">
       <div class="skill"><h3>Data engineering</h3><p>SQL, dbt, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
       <div class="skill"><h3>Cloud</h3><p>Google Cloud: Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts</p><p class="where">Predictive maintenance platform</p></div>
-      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, security agent</p></div>
+      <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, XGBoost, time series forecasting</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, Power ledger, security agent</p></div>
       <div class="skill"><h3>Experiments and decisions</h3><p>A/B testing with safe early stopping, uplift modelling, calibration, confidence intervals, expected profit, SHAP</p><p class="where">Retention planner</p></div>
       <div class="skill"><h3>LLMs, RAG and agents</h3><p>LangGraph, MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
       <div class="skill"><h3>MLOps</h3><p>MLflow model registry, rollback to older versions, drift detection, live metrics, automatic tests and Docker checks on every upload</p><p class="where">Retention planner</p></div>
