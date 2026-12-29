@@ -209,7 +209,7 @@
       </div>
       <figure class="media">
         <img src="media/vieraugen.jpg" alt="Review form for a payment above the ordered amount, with a tired pair of eyes and a second pair" loading="lazy">
-        <figcaption>A changed bank account and a tired reviewer: a second person must approve</figcaption>
+        <figcaption>An amount above the order and a tired reviewer: a second person must approve</figcaption>
       </figure>
     </article>
 
@@ -239,7 +239,7 @@
       </div>
       <figure class="media">
         <img src="media/retention.jpg" alt="A drafted customer offer shown as an airmail letter, stamped after the rules passed" loading="lazy">
-        <figcaption>Offers that pay off within a budget, with the reasons for each customer</figcaption>
+        <figcaption>A drafted offer that passed the rules, ready for a person to approve</figcaption>
       </figure>
     </article>
 
@@ -288,14 +288,14 @@
         </div>
         <ul class="highlights">
           <li>Compares two sources and found that their older months differ by one constant factor per month</li>
-          <li>The same dbt models give the same results on DuckDB and on Spark with Delta</li>
+          <li>The same dbt project also ran on Databricks: a serverless job loaded 1.68 million rows into Delta tables, passed all tests and published them</li>
           <li>On its first day a real correction raised a false alarm, so corrected days now wait three days before the sources are compared</li>
         </ul>
-        <ul class="stack"><li>SQL</li><li>dbt</li><li>DuckDB</li><li>Spark / Delta</li><li>Python</li><li>Data tests</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+        <ul class="stack"><li>SQL</li><li>dbt</li><li>Databricks</li><li>Delta Lake</li><li>Spark</li><li>DuckDB</li><li>Python</li><li>Data tests</li><li>GitHub Actions</li><li>Streamlit</li></ul>
       </div>
       <figure class="media">
         <img src="media/power.jpg" alt="One day drawn as a sky from midnight to midnight, with the power price as a line and the cheapest four hours marked" loading="lazy">
-        <figcaption>The price of a four-hour job by rule and by month</figcaption>
+        <figcaption>One day as a sky, with the power price and the cheapest four hours</figcaption>
       </figure>
     </article>
 
@@ -365,7 +365,7 @@
         </div>
         <p>An AI agent that reads live news about the BMW Group and answers the question a strategy team asks: if you were the CEO today, what would you do next, and why? Everything runs on local open-source models, with no paid LLM API.</p>
         <div class="result">
-          <p>From 1,826 articles it produces a CEO briefing and three recommendations, each traceable to the articles behind it.</p>
+          <p>From 1,826 collected articles it produces a CEO briefing and three recommendations, each traceable to the articles behind it. The live demo shows a smaller, saved set of about 400.</p>
         </div>
         <ul class="highlights">
           <li>Hybrid retrieval: BM25 keyword search and vector search, fused and reranked with a cross-encoder</li>
