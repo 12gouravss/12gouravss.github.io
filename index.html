@@ -234,8 +234,9 @@
           <li>LightGBM was not clearly better than logistic regression, so the simpler model stays in use</li>
           <li>A worse model can't go live, and one command brings back an older version</li>
           <li>Live monitoring of requests, errors and changes in the customer data</li>
-          <li>The API also runs on Azure Container Apps. One command uploads it, it needs a key, and it sleeps when nobody uses it</li>
-          <li>60 automated tests and a Docker check on every upload</li>
+          <li>On Azure a daily job takes new customer files from cloud storage, checks and scores them, and saves the offers for the morning. A file with a mistake is rejected, and no customer gets two offers</li>
+          <li>The REST API runs there too. The job signs in with its own identity, so there is no stored password</li>
+          <li>74 automated tests and a Docker check on every upload</li>
         </ul>
         <ul class="stack"><li>scikit-learn</li><li>LightGBM</li><li>Optuna</li><li>SHAP</li><li>Uplift modelling</li><li>K-means</li><li>A/B testing</li><li>MLflow</li><li>FastAPI</li><li>Docker</li><li>Azure</li><li>GitHub Actions</li><li>Streamlit</li></ul>
       </div>
@@ -421,7 +422,7 @@
     <p class="intro">Tools I have used in the projects above, in my internship or in my studies.</p>
     <div class="skills">
       <div class="skill"><h3>Data engineering</h3><p>ETL and ELT pipelines, SQL, dbt, Apache Airflow, PySpark, BigQuery, DuckDB, Delta tables, star schemas, incremental loads, data tests and data history, partitioning and clustering, Kafka, Pub/Sub, Databricks, Tableau Prep</p><p class="where">Power ledger, Predictive maintenance platform, course pipelines</p></div>
-      <div class="skill"><h3>Cloud</h3><p>Google Cloud Platform (GCP): Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform. Microsoft Azure: Container Apps, Bicep</p><p class="where">Predictive maintenance platform, Retention planner</p></div>
+      <div class="skill"><h3>Cloud</h3><p>Google Cloud Platform (GCP): Cloud Storage, Dataproc Serverless, BigQuery, Pub/Sub, Cloud Run, Cloud Scheduler, IAM service accounts, Terraform. Microsoft Azure: Container Apps and Jobs, Blob Storage, managed identities, Log Analytics, Bicep</p><p class="where">Predictive maintenance platform, Retention planner</p></div>
       <div class="skill"><h3>Machine learning and computer vision</h3><p>PyTorch, U-Net, LSTM, SAM 2.1, SigLIP, OWLv2, scikit-learn, LightGBM, XGBoost, time series forecasting, clustering</p><p class="where">LabelLoop, LULC Sentinel-1, VierAugen, Power ledger, Retention planner, security agent</p></div>
       <div class="skill"><h3>Experiments and decisions</h3><p>A/B testing with safe early stopping, uplift modelling, calibration, confidence intervals, expected profit, SHAP</p><p class="where">Retention planner</p></div>
       <div class="skill"><h3>LLMs, RAG and agents</h3><p>Large language models (LLM), retrieval-augmented generation (RAG), multi-agent systems with LangGraph and LangChain, fine-tuning with LoRA (PEFT, Transformers), MCP, tool calling, human approval, checking LLM output with rules and by reading it, local LLMs with Ollama, embeddings, vector databases, hybrid retrieval with reranking, measuring search quality, tracing with OpenTelemetry</p><p class="where">VierAugen, BMW strategic intelligence agent, Retention planner</p></div>
