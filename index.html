@@ -191,10 +191,11 @@
           <a class="btn" href="https://github.com/12gouravss/vieraugen">Source code</a>
         </div>
         <p>AI agents can now pay invoices, refund customers and give people system access. Someone is supposed to approve each step, but after a few hundred approvals most of us stop looking. So VierAugen checks the action, and it also checks if the reviewer is still paying attention.</p>
-        <p>It can also check German e-invoices. A ZUGFeRD file has a PDF for people and hidden data for the accounting software, and VierAugen finds invoices where the two do not match.</p>
+        <p>It can also check German e-invoices. A ZUGFeRD file has a PDF for people and hidden data for the accounting software, and VierAugen finds invoices where the two do not match. A normal PDF has no hidden data, so there a local language model reads the fields and written checks compare each value with the PDF.</p>
         <p>If the action is risky and the reviewer seems tired, a second person has to approve it. You can use it with your own rules and records, and one line is enough to protect a Python function or an agent's tool.</p>
         <div class="result">
           <p>The e-invoice check found all 189 manipulated versions of public sample invoices. 97 of them came from files I had kept aside while writing the first rules.</p>
+          <p>The invoice reader got 87 of 96 fields right on 16 sample invoices I had kept aside (Qwen2.5 7B, about a minute per invoice without a graphics card). My simple rules got 47. Some wrong values still pass the checks, so a person has to compare them with the PDF.</p>
           <p>I tried it with n8n. A rejected payment stopped, and an approved one only went on after the second person had agreed.</p>
           <p>Two other people wrote 20 new texts for me to test the local language model (Qwen2.5 14B). It found all 10 hidden problems, which the fixed checks cannot see. It also gave 3 false alarms in the 10 harmless texts. Before I let it look at its own warnings a second time, there were 5.</p>
           <p>My first EEG model for tiredness reached 76%, but with only four people I could not trust that. I tested again with 15 people and compared LightGBM and PyTorch models. The best one got 79% balanced accuracy on people it had never seen (95% interval 74–85%, guessing is 50%).</p>
@@ -203,7 +204,7 @@
           <li>A language-model agent reads free text, searches company rules and compares the text with each rule. It can never lower the risk found by the fixed checks</li>
           <li>Automations and reviewers use separate keys, so an agent cannot approve itself</li>
           <li>Connects through a REST API with signed callbacks, a Python client, an n8n workflow and an MCP server</li>
-          <li>114 automated tests, including hidden instructions, repeated requests and forged callback addresses</li>
+          <li>128 automated tests, including hidden instructions, repeated requests and forged callback addresses</li>
         </ul>
         <ul class="stack"><li>LangGraph</li><li>LLM tool calling</li><li>RAG</li><li>MCP</li><li>n8n</li><li>FastAPI</li><li>scikit-learn</li><li>PyTorch</li><li>EEG / MNE</li><li>SQLite</li><li>ZUGFeRD / XRechnung</li><li>Streamlit</li><li>pytest</li></ul>
       </div>
