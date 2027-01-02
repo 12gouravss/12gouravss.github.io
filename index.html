@@ -234,7 +234,7 @@
           <li>LightGBM was not clearly better than logistic regression, so the simpler model stays in use</li>
           <li>A worse model can't go live, and one command brings back an older version</li>
           <li>Live monitoring of requests, errors and changes in the customer data</li>
-          <li>On Azure a daily job takes new customer files from cloud storage, checks and scores them, and saves the offers for the morning. A file with a mistake is rejected, and no customer gets two offers</li>
+          <li>On Azure a daily job takes new customer files from cloud storage, checks and scores them, and saves the offers for the morning. A file with a mistake is rejected, and the same file is never scored twice</li>
           <li>The REST API runs there too. The job signs in with its own identity, so there is no stored password</li>
           <li>74 automated tests and a Docker check on every upload</li>
         </ul>
